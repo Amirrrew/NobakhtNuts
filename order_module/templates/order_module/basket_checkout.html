@@ -105,7 +105,7 @@
             // اعمال هزینه پست
         let ApplyPostageFee = (post) => {
             let type = ''
-            if (window.innerWidth < 1000) {
+            if (window.innerWidth <= 1000) {
                 type = 'mobile'
             } else {type='desktop'}
             loader.style = 'display:block;'

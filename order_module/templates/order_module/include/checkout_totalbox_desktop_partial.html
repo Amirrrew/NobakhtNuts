@@ -17,7 +17,7 @@
                         </div>
                     <div class="mt-4 gap-2 flex pt-3 justify-between" style="border-top: 1px dashed #bcb9b9;">
                         <div class="text-nowrap text-sm mt-2">مجموع + هزینه ارسال</div>
-                        <div class="text-nowrap mt-[-1px] flex gap-1"><p class="text-3xl font-semibold" style="animation: load 250ms">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm mt-2">تومان</p></div>
+                        <div class="text-nowrap mt-[-1px] flex gap-1"><p class="text-3xl font-semibold" style="animation: load 250ms">{{ total_amount_including_postage_fee|three_digits_currency_no_extension }}</p><p class="text-sm mt-2">تومان</p></div>
                     </div>
 
                     <div class="text-2xl text-[var(--color6)] mt-2"></div>
