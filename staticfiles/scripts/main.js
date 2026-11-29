@@ -838,23 +838,29 @@ let PopUpOrder = (type ,action) => {
 let payment_totalbox_partial_desktop = document.getElementById('payment-totalbox-partial-desktop')
 let payment_totalbox_partial_mobile = document.getElementById('payment-totalbox-partial-mobile')
 
-let ApplyDiscount = () => {
+let ApplyDiscount = (del) => {
     let code_input = document.getElementById('code-input')
     let btn_d = document.getElementById('btn-discount')
     let error = document.getElementById('code-err')
     let error_text = document.getElementById('code-errtext')
-    let code = code_input.value.trim()
+    let code
+
+    if (del)
+        code = 0
+    else
+        code = code_input.value.trim()
+
     let page;
     if (window.innerWidth > 1000) {
         page = 'desktop'
     } else {
         page = 'mobile'
     }
-    if (code.length > 5) {
+    if (code.length > 5 || del) {
         loader.style = 'display: block;'
         btn_d.classList.add('disabled')
         code_input.classList.add('disabled')
-        fetch(`/orders/apply-code/?d=${code}&page=${page}`).then(res => res.json()).then(data => {
+        fetch(`/orders/apply-code/?d=${code}&page=${page}&del=${del ? 1 : 0}`).then(res => res.json()).then(data => {
             if (data.error) {
                 error.style = "display: flex; color: var(--color5)"
                 error_text.innerHTML = data.message
