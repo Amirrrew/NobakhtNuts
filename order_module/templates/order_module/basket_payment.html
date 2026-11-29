@@ -12,25 +12,32 @@
 
 {% block page_content %}
     {% include 'order_module/include/payment_popup_discount_code.html' %}
-    <div class="w-[100%] order-grid centerbox mt-35">
+    <div class="w-[100%] order-grid centerbox mt-30">
             <div class="w-[90%] justify-start">
-                <div class="w-[50%] flex text-nowrap items-center gap-2">
-                    <div class="flex gap-1 gap-2 items-start">
-                        <div class="w-9 h-9 mt-1 centerbox items-center font-bold text-white bg-[var(--color6)] rounded-xl"><i class="fa fa-check text-xs"></i></div>
-                        <p class="mt-2 font-semibold disabled">سبد خرید</p>
-                    </div>
-                    <div class="w-[100%] bg-[var(--color11)]" style="height: 1px">
-                    </div>
-                    <div class="flex gap-1 gap-2 items-start">
-                        <div class="w-9 h-9 mt-1 centerbox items-center font-bold bg-[var(--color6)] rounded-xl text-white"><i class="fa fa-check text-xs"></i></div>
-                        <p class="mt-2 font-semibold disabled">بررسی سفارش</p>
-                    </div>
-                    <div class="w-[100%] bg-[var(--color11)]" style="height: 1px">
-                    </div>
-                    <div class="flex gap-1 gap-2 items-start">
-                        <div class="w-9 h-9 mt-1 centerbox items-center font-bold bg-[var(--color12)] rounded-xl border-2 border-[var(--color12)]" style="background-color: var(--color19)">{{ 3|to_fanum }}</div>
-                        <p class="mt-2 font-semibold">پرداخت</p>
-                    </div>
+                <div class="basket-stepper">
+                    <a href="{% url 'my_basket_page' %}" class="step step-done">
+                        <div class="step-num"><i class="fa fa-check"></i></div>
+                        <div class="text-nowrap text">
+                            <p class="font-semibold">سبد خرید</p>
+                            <p class="text-xs text-[var(--color7)]">مرور اقلام</p>
+                        </div>
+                    </a>
+                    <div class="bardone"></div>
+                    <a href="{% url 'checkout_page' %}" class="step step-done">
+                        <div class="step-num"><i class="fa fa-check"></i></div>
+                        <div class="text-nowrap text">
+                            <p class="font-semibold">بررسی سفارش</p>
+                            <p class="text-xs text-[var(--color7)]">آدرس و نحوه ارسال</p>
+                        </div>
+                    </a>
+                    <div class="bardone"></div>
+                    <a href="{% url 'payment_page' %}" class="step step-on">
+                        <div class="step-num">{{ 3|to_fanum }}</div>
+                        <div class="text-nowrap text">
+                            <p class="font-semibold">پرداخت</p>
+                            <p class="text-xs text-[var(--color7)]">انتخاب روش پرداخت</p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>

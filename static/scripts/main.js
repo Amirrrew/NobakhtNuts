@@ -1,5 +1,6 @@
 let $ = document
 // تعریف متغیر های حیاتی
+let headerbox = $.getElementById('header-box')
 let parentHeader = $.getElementById('header')
 let btn_opensearch = document.getElementById('btn-opensearch')
 let headerLogobox = $.getElementById('header-logo')
@@ -68,21 +69,23 @@ let HeaderManage = () => {
     if (window.innerWidth > 1300) {
         if (!isInSection('userpanel')){
             if (document.documentElement.scrollTop > 100) {
-                parentHeader.style = "height: 60px"
-                headerLogo.style = "width: 35px; height: 35px;";
-                headerrow.style = "margin-top: -5px; position: absolute;"
-                headtitle.style = "display: none;"
-                btn_opensearch.style = 'margin-top: -7px;'
-                headersubbox.style = "margin-top: -7px"
-                headershrunk = true
+                // parentHeader.style = "height: 60px"
+                // headerLogo.style = "width: 35px; height: 35px;";
+                // headerrow.style = "margin-top: -5px; position: absolute;"
+                // headtitle.style = "display: none;"
+                // btn_opensearch.style = 'margin-top: -7px;'
+                // headersubbox.style = "margin-top: -7px"
+                // headershrunk = true
+                headerbox.style = 'width: 75%'
             } else {
-                parentHeader.style = "height: 95px"
-                headerLogo.style = "width: 70px; height: 70px;";
-                headerrow.style = "margin-top: 10px; position: relative;"
-                headtitle.style = "display: block; font-weight: 800;"
-                btn_opensearch.style = 'margin-top: 10px;'
-                headersubbox.style = "margin-top: 10px"
-                headershrunk = false
+                // parentHeader.style = "height: 95px"
+                // headerLogo.style = "width: 70px; height: 70px;";
+                // headerrow.style = "margin-top: 10px; position: relative;"
+                // headtitle.style = "display: block; font-weight: 800;"
+                // btn_opensearch.style = 'margin-top: 10px;'
+                // headersubbox.style = "margin-top: 10px"
+                // headershrunk = false
+                headerbox.style = 'width: 90%'
             }
         }
     }
@@ -476,11 +479,11 @@ let DrawerQuestion = (element,drawer ,ic) => {
 // پیغام
 let message_active =false
 let Message = (text ,error) => {
-    let message = document.getElementById('message')
-    let message_time = document.getElementById('message-time')
-    let message_text = document.getElementById('message-text')
-    let message_icon = document.getElementById('message-icon')
-    let message_title = document.getElementById('message-title')
+    let message = document.getElementById('message-json')
+    let message_time = document.getElementById('message-time-json')
+    let message_text = document.getElementById('message-text-json')
+    let message_icon = document.getElementById('message-icon-json')
+    let message_title = document.getElementById('message-title-json')
 
     if (!message_active){
         message_active = true

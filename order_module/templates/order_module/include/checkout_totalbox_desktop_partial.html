@@ -1,24 +1,24 @@
 {% load poll_extras %}
 
-                    <div class="flex gap-2 pt-2">
-                        <div class="text-nowrap">تعداد اقلام سبد خرید</div>
-                        <div class="w-[100%] mt-2.5" style="border-top: 1px dashed var(--color10);"></div>
+                    <div class="flex">
+                        <div class="text-nowrap text-4xl font-semibold">خلاصه سفارش</div>
+                    </div>
+                    <div class="flex gap-2 mt-5 justify-between">
+                        <div class="text-nowrap text-sm">تعداد اقلام سبد خرید</div>
                         <div class="text-2xl mt-[-4px]">{{ total_items|to_fanum }}</div>
                     </div>
-                        <div class="flex gap-2 pt-2">
+                        <div class="flex gap-2 text-sm justify-between">
                             <div class="text-nowrap">مجموع سبد خرید</div>
-                            <div class="w-[100%] mt-2.5" style="border-top: 1px dashed var(--color10);"></div>
-                            <div class="mt-[-4px] text-nowrap">{{ total_amount_without_postage_fee|three_digits_currency }}</div>
+                            <div class="text-nowrap">{{ total_amount_without_postage_fee|three_digits_currency }}</div>
                         </div>
-                        <div class="flex gap-2 pt-2">
+                        <div class="flex gap-2 pt-2 text-sm justify-between">
                             <div class="text-nowrap">هزینه ارسال</div>
-                            <div class="w-[100%] mt-2.5" style="border-top: 1px dashed var(--color10);"></div>
-                            <div class=" mt-[-4px] text-nowrap">{{ postage_fee|three_digits_currency }}</div>
+                            <div class=" text-nowrap">{{ postage_fee|three_digits_currency }}</div>
                         </div>
-                        <div class="mt-2">
-                            <div class="text-[var(--color10)] border-t border-dashed border-[var(--color11)] pt-2 mt-2">مجموع + هزینه ارسال</div>
-                            <div class="text-3xl relative text-nowrap" style="animation: load 300ms">{{ total_amount_including_postage_fee|three_digits_currency }}</div>
-                        </div>
+                    <div class="mt-4 gap-2 flex pt-3 justify-between" style="border-top: 1px dashed #bcb9b9;">
+                        <div class="text-nowrap text-sm mt-2">مجموع + هزینه ارسال</div>
+                        <div class="text-nowrap mt-[-1px] flex gap-1"><p class="text-3xl font-semibold" style="animation: load 250ms">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm mt-2">تومان</p></div>
+                    </div>
 
                     <div class="text-2xl text-[var(--color6)] mt-2"></div>
                     <div class="w-[100%]">

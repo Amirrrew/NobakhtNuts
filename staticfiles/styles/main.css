@@ -125,6 +125,7 @@ input[type="number"] {
     --error-bg:#fdecea;
     --del-bg: #f1aaaa;
     --del-bg2: #fadada;
+    --del-bg3: #faeeee;
     --deny-text: #731919;
     --cancel-bg: rgba(255, 1, 1, 0.11);
     --profit-dot: #689568;
@@ -768,6 +769,14 @@ input[type="number"] {
     body .product-grid-low {
         display: block;
     }
+
+    body .basket-stepper .step .text {
+        display: none;
+    }
+
+    body .basket-stepper .step-on .text {
+        display: block;
+    }
 }
 
 @media screen and (max-width: 650px) {
@@ -907,6 +916,18 @@ input[type="number"] {
     body .codeandcomment {
         margin-top: 20px;
     }
+
+    body .basket-item-details {
+        flex-wrap: wrap;
+    }
+
+    body .basket-price {
+        margin-top: 10px;
+    }
+
+    body .basket-price .innerbox {
+        justify-content: start;
+    }
 }
 
 @media screen and (max-width: 590px) {
@@ -924,6 +945,7 @@ input[type="number"] {
         display: flex;
         justify-content: center;
     }
+
 }
 
 @media screen and (max-width: 550px) {
@@ -990,11 +1012,6 @@ input[type="number"] {
     body .btn-more-prd {
         display: none;
     }
-
-    body .basket-price {
-        font-size: 17px;
-        margin-top: 2px;
-    }
     body .search-result-title {
         font-size: 18px;
     }
@@ -1008,11 +1025,11 @@ input[type="number"] {
         margin: 0;
     }
 
-    body .btn-prdcounter2 {
-        width: 25px;
-        height: 25px;
-        border-radius: 7px;
-    }
+    /*body .btn-prdcounter2 {*/
+    /*    width: 25px;*/
+    /*    height: 25px;*/
+    /*    border-radius: 7px;*/
+    /*}*/
 }
 
 @media screen and (max-width: 420px) {
@@ -1647,6 +1664,10 @@ header {
     top: 7px;
     transition: 200ms;
     z-index: 100;
+}
+
+.header-box {
+    transition: 200ms;
 }
 
 .header-innerbox {
@@ -3119,6 +3140,8 @@ footer {
 .basket-total {
     background-color: var(--color19);
     border: 2px solid var(--color13);
+    width: 50%;
+    padding: 22px;
 }
 
 .input-placeholder-popup {
@@ -3772,7 +3795,7 @@ input[type='radio']:checked + label .address-unchecked-icon {
 .pill-title {
     width: auto;
     padding: 5px 30px;
-    background-color: var(--color12);
+    background-color: var(--color19);
     font-weight: 600;
     border-radius: 20px;
     border: 2px solid var(--color15);
@@ -4020,15 +4043,16 @@ body .swiper-pagination-bullet-active {
     height: 100%;
 }
 
+
 .home-landing-pill ,.home-pill {
     padding: 10px 20px;
     border-radius: 30px;
-    background-color: var(--color12);
+    background-color: var(--color19);
     width: fit-content;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color11);
+    border: 2px solid var(--color20);
     gap: 5px;
     position: relative;
     animation: load8 200ms;
@@ -4368,4 +4392,72 @@ body .swiper-pagination-bullet-active {
     cursor: wait;
     /*pointer-events: none;*/
     opacity: 40%;
+}
+
+.basket-item {
+    width: 100%;
+    display: flex;
+    padding: 10px;
+    gap: 20px;
+    border-bottom: 2px dotted var(--color11);
+}
+
+.basket-stepper {
+    width: 100%;
+    max-width: 720px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 15px;
+    padding: 10px;
+    gap: 20px;
+}
+
+.basket-stepper .step {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.basket-stepper .step .text {
+    opacity: 50%;
+}
+
+.basket-stepper .step-num {
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background-color: var(--color19);
+    border: 2px solid var(--color20);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basket-stepper .step-on .text {
+    opacity: 1;
+}
+
+.basket-stepper .step-on .step-num {
+    box-shadow: 0px 0px 0 4px rgba(103, 77, 69, 0.38);
+    border: 3px solid var(--color6);
+}
+
+.basket-stepper .step-done .step-num {
+    background-color: var(--color6);
+    color: #fff;
+}
+
+.basket-stepper .bar {
+    height: 2px;
+    background-color: var(--color14);
+    opacity: 50%;
+    width: 100%
+}
+
+.basket-stepper .bardone {
+    height: 2px;
+    background-color: var(--color6);
+    width: 100%
 }
