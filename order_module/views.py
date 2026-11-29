@@ -780,52 +780,70 @@ def apply_discount(request):
     message = None
     error = False
     html = None
+    order_summary = None
+    postage_fee = None
+    delete = request.GET.get('del')
     discount_code_get = request.GET.get('d')
     page = request.GET.get('page')
     current_order = Order.objects.filter(user=request.user ,is_paid=False ,is_done=False).first()
-    if discount_code_get:
-        discount = DiscountCode.objects.filter(code__iexact=discount_code_get).first()
-        if discount:
-            order_summary = current_order.get_order_summary()
-            order_total = order_summary['total_amount']
-            is_valid = discount.self_check(order_total)
-            if is_valid == '':
-                current_order.discount_code = discount
-                discount.self_use()
-                current_order.save()
-                message = 'کد تخفیف اعمال شد'
-                error = False
 
-                current_order.refresh_from_db()
+    if delete == '0':
+        if discount_code_get:
+            discount = DiscountCode.objects.filter(code__iexact=discount_code_get).first()
+            if discount:
                 order_summary = current_order.get_order_summary()
-                postage_fee = current_order.calculate_postage_fee()
+                order_total = order_summary['total_amount']
+                is_valid = discount.self_check(order_total)
+                if is_valid == '':
+                    current_order.discount_code = discount
+                    discount.self_use()
+                    current_order.save()
+                    message = 'کد تخفیف اعمال شد'
+                    error = False
 
-                template = (
-                    'order_module/include/payment_totalbox_mobile_partial.html'
-                    if page == 'mobile'
-                    else 'order_module/include/payment_totalbox_desktop_partial.html'
-                )
+                    current_order.refresh_from_db()
+                    order_summary = current_order.get_order_summary()
+                    postage_fee = current_order.calculate_postage_fee()
 
-                html = render_to_string(
-                    template ,
-                    {
-                        'orders': current_order,
-                        'total_amount': order_summary['total_to_pay'],
-                        'total_without_discount': order_summary['total_amount_including_postage_fee'],
-                        'total_items': order_summary['total_items'],
-                        'total_weight': order_summary['total_weight'],
-                        'discount_amount': order_summary['discount_amount'],
-                        'postage_fee': postage_fee,
-                    },
-                    request=request
-                )
+                else:
+                    message = is_valid
+                    error = True
             else:
-                message = is_valid
+                message = 'کد تخفیف نامعتبر'
                 error = True
-        else:
-            message = 'کد تخفیف نامعتبر'
-            error = True
+    else:
+        discount = current_order.discount_code
+        discount.self_refund()
+        current_order.discount_code = None
+        current_order.save()
 
+        current_order.refresh_from_db()
+        order_summary = current_order.get_order_summary()
+        postage_fee = current_order.calculate_postage_fee()
+
+        message = 'کد تخفیف حذف شد'
+        error = False
+
+    if not error:
+        template = (
+            'order_module/include/payment_totalbox_mobile_partial.html'
+            if page == 'mobile'
+            else 'order_module/include/payment_totalbox_desktop_partial.html'
+        )
+
+        html = render_to_string(
+            template,
+            {
+                'orders': current_order,
+                'total_amount': order_summary['total_to_pay'] or 0,
+                'total_without_discount': order_summary['total_amount_including_postage_fee'] or 0,
+                'total_items': order_summary['total_items'] or 0,
+                'total_weight': order_summary['total_weight'] or 0,
+                'discount_amount': order_summary['discount_amount'] or 0,
+                'postage_fee': postage_fee or 0,
+            },
+            request=request
+        )
 
     return JsonResponse({
         'message': message,

@@ -1006,6 +1006,10 @@ input[type="number"] {
         bottom: -50px;
         z-index: -1;
     }
+
+    body .basket-stepper {
+        gap: 10px;
+    }
 }
 
 @media screen and (max-width: 450px) {

@@ -117,6 +117,10 @@ class DiscountCode(models.Model):
         self.usage_count +=1
         self.save()
 
+    def self_refund(self):
+        self.usage_count -= 1 if self.usage_count > 0 else 0
+        self.save()
+
 class InsufficientStockError(Exception):
     def __init__(self ,product_title):
         super().__init__(product_title)

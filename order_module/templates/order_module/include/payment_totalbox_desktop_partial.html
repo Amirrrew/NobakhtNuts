@@ -33,7 +33,7 @@
                             <i class="fa fa-add mt-1"></i>
                         </div>
                         {% else %}
-                            <div class="flex gap-2 mt-2 text-[var(--deny-text)] justify-between text-sm rounded-xl p-2" style="background-color: var(--del-bg3)">
+                            <div class="flex gap-2 mt-2 text-[var(--deny-text)] justify-between text-sm rounded-xl p-2" style="background-color: var(--del-bg3); border: 2px solid var(--color20)">
                                 <div class="text-nowrap flex gap-1 mt-[-1px]">
                                     <svg class="relative top-[-1px]" id="Discount" width="20px" height="20px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                         <g id="Iconly/Bulk/Discount" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
@@ -43,15 +43,24 @@
                                     </svg>
                                     کد تخفیف
                                 </div>
-                                <div class="text-nowrap mt-[-1px]">{{ discount_amount|three_digits_currency }}</div>
+                                <div class="flex gap-2">
+                                    <div class="text-nowrap mt-[-1px]">{{ discount_amount|three_digits_currency }}</div>
+                                    <div onclick="ApplyDiscount(true)" style="background-color: var(--del-bg2); color: var(--deny-text)" class="rounded-lg cursor-pointer w-fit text-xs flex items-center gap-1 px-2">
+                                        <i class="fa fa-close"></i>
+                                        <p class="py-0.5">حذف</p>
+                                    </div>
+                                </div>
                             </div>
                     {% endif %}
                     <div class="mt-4 gap-2 flex pt-3 justify-between" style="border-top: 1px dashed #bcb9b9;">
                         <div class="text-nowrap text-sm mt-2">مبلغ نهایی</div>
-                        {% if orders.discount_code %}
-                        	<p style="text-decoration: line-through 1px solid var(--color10)" class="mt-2 text-[var(--color10)]">{{ total_without_discount|three_digits_currency_no_extension }}</p>
-                        {% endif %}
-                        <div class="text-nowrap mt-[-1px] flex gap-1"><p class="text-3xl font-semibold" style="animation: load 250ms">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm mt-2">تومان</p></div>
+                        <div class="flex gap-2">
+                            {% if orders.discount_code %}
+                        	<p style="text-decoration: line-through 1px solid var(--color10)" class="mt-2 text-[var(--color7)]">{{ total_without_discount|three_digits_currency_no_extension }}</p>
+                            {% endif %}
+                            <div class="text-nowrap mt-[-1px] flex gap-1"><p class="text-3xl font-semibold" style="animation: load 250ms">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm mt-2">تومان</p></div>
+
+                        </div>
                     </div>
                     <div class="text-2xl text-[var(--color6)]"></div>
                     <div class="w-[100%]">
