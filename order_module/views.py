@@ -327,21 +327,10 @@ def my_basket(request: HttpRequest):
     if request.user.is_authenticated:
         current_order ,create = Order.objects.prefetch_related('orderdetails_set').get_or_create(is_paid = False ,user_id=request.user.id)
         order_summary = current_order.get_order_summary()
-        related_products = (Product.objects.filter(
-            is_active=True,
-            is_deleted=False,
-            category__is_active=True,
-            quantity__gt=0
-        ).select_related('category','category__main_category' ,'brand')
-        .prefetch_related('packs' ,Prefetch('product_image' ,queryset=ProductImage.objects.order_by('-is_Main' ,'id'),to_attr='prefetched_images'))
-        .annotate(comments_total=Count('comment_set' ,distinct=True),rating_avarage=Avg('comment_set__rating'))
-        .order_by('-created_at'))[:10]
     else:
         return redirect(get_redirect_url(request))
 
     context = {
-        'slider_title': 'جدیدترین محصولات',
-        'related_products': related_products,
         'orders': current_order,
         'total_items': order_summary['total_items'],
         'total_amount': order_summary['total_amount'],

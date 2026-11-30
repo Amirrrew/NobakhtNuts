@@ -481,7 +481,7 @@ input[type="number"] {
     }
 
     body #basket-navbar {
-        display: block;
+        display: flex;
     }
 
     body .basket-titlebox {
@@ -1604,7 +1604,7 @@ input[type="number"] {
     background-color: var(--color3);
 }
 
-#basket-navbar:has(button:active) {
+.basket-navbar:has(button:active) {
     transform: scale(0.95);
     background-color: var(--color3);
 }
@@ -4464,4 +4464,25 @@ body .swiper-pagination-bullet-active {
     height: 2px;
     background-color: var(--color6);
     width: 100%
+}
+
+.basket-navbar {
+    transition: 200ms;
+}
+
+.basket-navbar-blob {
+    background-color: var(--color12);
+    padding: 5px;
+    border-radius: 30px;
+    border: 2px solid var(--color20);
+    backdrop-filter: blur(10px);
+    max-height: 60px;
+    align-items: center;
+    transition: 200ms;
+    overflow: hidden;
+}
+
+.basket-navbar-blob:active {
+    transform: scale(0.95);
+    background-color: var(--color3);
 }
