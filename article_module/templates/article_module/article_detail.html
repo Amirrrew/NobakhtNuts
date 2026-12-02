@@ -23,12 +23,12 @@
     <div class="centerbox">
         <div class="w-[90%]">
 
-            <div class="article-titlebar mt-30 w-[100%] overflow-hidden bg-cover rounded-3xl" style="background-image: url('{{ article.banner.url }}')">
+            <div class="article-titlebar mt-20 w-[100%] overflow-hidden bg-cover rounded-3xl" style="background-image: url('{{ article.banner.url }}')">
                 <div class="relative :pt-0 pt-27 pb-27 backdrop-filter-[blur(20px)] w-[100%] min-h-[300px] h-[100%]" style="background-color: rgba(0,0,0,0.25);">
                     <h1 style="animation: load 200ms" class="relative px-3 text-5xl text-[var(--color3)] font-semibold text-center">
                         {{ article.title }}
                     </h1>
-                    <div class="centerbox mt-3 gap-3 items-start flex-wrap px-3">
+                    <div class="centerbox mt-3 gap-2 items-start flex-wrap px-3">
                         <div style="animation: load8 200ms" class="relative flex gap-1 bg-[var(--color12)] border border-[var(--color11)] rounded-xl px-3 py-0.5">
                             <svg class="mt-[1px]" id="Show" width="20px" height="20px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                 <g id="Iconly/Bulk/Show" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
@@ -105,7 +105,7 @@
 
             </div>
 
-            <div class="article-suggestions w-[30%] self-start sticky top-17">
+            <div class="article-suggestions w-[30%] self-start sticky" style="top: 90px">
                 {% include 'article_module/include/article_suggestion.html' %}
                 {% include 'article_module/include/article_product_suggestion.html' %}
             </div>

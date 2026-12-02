@@ -24,7 +24,7 @@
 
                 <form method="post" enctype="multipart/form-data" class="editpanel-inputbox">
                     {% csrf_token %}
-                    <div class="flex mt-5 w-[100%] bg-[var(--color12)] p-3 rounded-xl">
+                    <div class="flex mt-5 w-[100%] p-3 rounded-xl" style="border: 2px solid var(--color20); background-color: var(--color19)">
                         <div id="upload-avatar" class="image-inputbox" style="{% if user.avatar %}background-image: url({{ user.avatar.url }});{% endif %}">
                             <input oninput="SetUploadedImage(event ,'upload-avatar')" name="avatar" type="file" accept="image/png,image/jpeg,image/webp" class="cursor-pointer w-[100%] h-[100%] opacity-0" style="z-index: 100">
                             {% if not user.avatar %}

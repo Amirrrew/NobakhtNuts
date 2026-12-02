@@ -30,7 +30,7 @@
                 </div>
 
                 <div class="w-[100%] mt-4">
-                    {% if notification_list %}
+                    {% if not notification_list %}
                         {% for n in notification_list %}
                             <a href="{{ n.get_absolute_url }}" class="submit-btn">
                                 <div class="w-[100%] cursor-pointer relative border-t border-[var(--color11)] py-3 transition-all active:transform-[scale(0.95)] px-1 active:filter-[blur(4px)] {% if n.is_read %}opacity-[50%]{% endif %}" style="animation: load {% widthratio forloop.counter 1 80 %}ms">
@@ -58,7 +58,8 @@
                             <div class="centerbox mt-30">
                                 <img alt="no-message" loading="eager" class="w-[120px]" src="{% static 'media/icons/no-message.webp' %}">
                             </div>
-                            <div class="text-center text-3xl text-[var(--color6)] mt-5">شما پیامی ندارید!</div>
+                            <div class="text-center text-2xl font-bold mt-5">شما پیامی ندارید!</div>
+                            <p class="text-center text-[var(--color10)]">پیام ها میتوانند شامل آخرین وضعیت سفارش ،بروز مشکل در روند آماده سازی سفارش و ... باشند.</p>
                         </div>
                     {% endif %}
                 </div>

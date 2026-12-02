@@ -10,11 +10,11 @@
                             </svg>
                             <h1 class="text-lg font-semibold">پربازدیدترین مقالات</h1>
                         </div>
-                        <a target="_blank" href="{% url 'article_grid' %}"><i class="fa fa-arrow-left mt-1 ml-1 text-[var(--color14)]"></i></a>
+                        <a target="_blank" href="{% url 'article_grid' %}"><i class="fa fa-angle-left mt-1 ml-1"></i></a>
                     </div>
                     <div class="mt-2">
                         {% for art in most_viewed_articles %}
-                            <a href="{{ art.get_absolute_url }}" class="{% if not forloop.last %}border-b border-[var(--color12)] {% endif %} relative flex p-2 gap-3 rounded-xl transition-all hover:bg-gray-50 active:filter-[blur(3px)]">
+                            <a href="{{ art.get_absolute_url }}" class="{% if not forloop.last %}border-b border-[var(--color12)] {% endif %} relative flex p-2 gap-3 rounded-xl transition-all hover:bg-gray-50">
                                 <div class="min-w-20 min-h-20 max-h-20 max-w-20 rounded-xl overflow-hidden">
                                     <img class="w-[100%] h-[100%]" loading="lazy" alt="{{ art.title }}" src="{{ art.banner.url }}">
                                 </div>

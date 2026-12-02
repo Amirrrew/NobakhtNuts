@@ -94,7 +94,7 @@ input[type="number"] {
     --color2: #342929;
     --color3: #ffffff;
     --color4: #d2bab24b;
-    --color5: rgb(173, 85, 85);    
+    --color5: rgb(173, 85, 85);
     --color6: #674d45;
     --color7: #a08a83;
     --color8:#c3a0a02b;
@@ -904,7 +904,7 @@ input[type="number"] {
 
 
     body .empty-cart {
-        width: 50%;
+        width: 30vw;
     }
 
     body .search-grid {
@@ -1279,6 +1279,9 @@ input[type="number"] {
     }
 }
 
+.empty-cart {
+    width: 12vw;
+}
 
 /* --------- default btn ------ */
 .btn-1 {
@@ -2978,13 +2981,13 @@ footer {
     min-width: 300px;
     height: 100%;
     position: relative;
-    border: 2px solid var(--color12);
+    border-left: 2px solid var(--color12);
     z-index: 3;
     padding: 15px;
-    top: 90px;
+    top: 70px;
     background-color: var(--color3);
     bottom: 95%;
-    border-radius: 10px;
+
     position: fixed;
 }
 
@@ -3016,16 +3019,16 @@ footer {
     transition: 200ms;
     font-size: 17px;
     border-radius: 7px;
+    border: 1px solid #fff;
 }
 
 .control-option:hover {
-    background-color: var(--color12);
+    background-color: var(--color19);
+    border: 1px solid var(--color20);
 }
 
 .control-option:active {
     transform: scale(0.95);
-    background-color: var(--color3);
-    filter: blur(3px);
 }
 
 .image-inputbox {
