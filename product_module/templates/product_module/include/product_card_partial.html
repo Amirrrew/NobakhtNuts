@@ -2,7 +2,7 @@
 
     <div class="h-[100%]" id="product-card-partial-{{ p.id }}">
         <a href="{{ p.get_absolute_url }}" class="product-card-imagebox">
-            <img loading="lazy" alt="{{ p.title }}" class="product-card-image {% if p.quantity == 0 %} product-card-na {% endif %}" src="{{ p.prefetched_images.0.image.url }}">
+            <img loading="lazy" decoding="async" alt="{{ p.title }}" class="product-card-image {% if p.quantity == 0 %} product-card-na {% endif %}" src="{{ p.prefetched_images.0.image.url }}">
             <div class="flex z-4 gap-1 absolute" style="top: 20px; right: 20px">
                 {% if p.quantity <= 5 %}
                     {% if p.quantity <= 5 and p.quantity != 0 %}

@@ -17,8 +17,8 @@
 {% block extra_head %}
     <meta name="description" content="خرید {{ product.title }} از برنج و خشکبار نوبخت، خرید {{ product.title }} "/>
     <link href="{% static 'styles/product-description.css' %}" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <script src="{% static 'wwwroot/swiperslider/js/swiper.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'wwwroot/swiperslider/css/swiper.css' %}"/>
 {% endblock %}
 
 {% block page_content %}

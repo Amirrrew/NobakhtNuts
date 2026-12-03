@@ -32,7 +32,6 @@ def global_context(request):
         basket = (
             Order.objects
             .filter(user=request.user, is_paid=False)
-            .prefetch_related("orderdetails_set")
             .first()
         )
         if basket:
