@@ -674,3 +674,5 @@ class Stock_doctument(models.Model):
     class Meta:
         verbose_name = 'کاردکس'
         verbose_name_plural = 'کاردکس کالا ها'
+
+
