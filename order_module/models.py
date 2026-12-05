@@ -11,7 +11,10 @@ from urllib3 import request
 
 from account_module.models import User, Address, Notification
 from product_module.models import Product, PackageSize
+import jdatetime
+import logging
 
+logger = logging.getLogger(__name__)
 
 
 class PostingMethod(models.Model):
@@ -144,7 +147,7 @@ class Order(models.Model):
     discount_code = models.ForeignKey(DiscountCode ,db_index=True,on_delete=models.CASCADE , null=True ,blank=True ,verbose_name='کد تخفیف')
 
     def __str__(self):
-        return str(self.user)
+        return f'{self.id} - {self.user}'
 
     def get_absolute_url(self ,*args):
         return reverse('order_detail_page' ,args=[self.pk])
@@ -294,6 +297,8 @@ class Order(models.Model):
             self.orderdetails_set.select_related('product', 'pack_size').order_by('product_id')
         )
 
+        kardex_rows = []
+
         for detail in details:
             product = detail.product
             size = detail.pack_size.size if product.is_byWeight and product.packs else 1
@@ -303,7 +308,37 @@ class Order(models.Model):
 
             detail.final_price = detail.total_price
 
+            if product.is_byWeight:
+                if not detail.pack_size:
+                    raise ValueError(f"بسته‌بندی برای کالای {product.title} مشخص نشده است")
+                size = detail.pack_size.size
+                moved_quantity = detail.count * size
+            else:
+                size = 1
+                moved_quantity = detail.count
+
+            kardex_rows.append(
+                Stock_doctument(
+                    order=self,
+                    product=product,
+                    desc=f"فروش در سفارش - {self.pk}",
+                    price=str(detail.final_price),
+                    input=0,
+                    output=moved_quantity,
+                    remaining=product.quantity,
+                )
+            )
+
         OrderDetail.objects.bulk_update(details, ['final_price'])
+
+        try:
+            with transaction.atomic():
+                Stock_doctument.objects.bulk_create(kardex_rows)
+        except Exception:
+            logger.exception(
+                "ثبت کاردکس سفارش %s ناموفق بود",
+                self.pk,
+            )
 
         self.receipt = receipt
         self.status = status
@@ -328,10 +363,47 @@ class Order(models.Model):
             self.orderdetails_set.select_related('product', 'pack_size').order_by('product_id')
         )
 
+        kardex_rows= []
+
         for detail in details:
+            product = detail.product
+            size = detail.pack_size.size if product.is_byWeight and product.packs else 1
+
+            if not product.shop(detail.count, size):
+                raise InsufficientStockError(product.title)
+
             detail.final_price = detail.total_price
 
+            if product.is_byWeight:
+                if not detail.pack_size:
+                    raise ValueError(f"بسته‌بندی برای کالای {product.title} مشخص نشده است")
+                size = detail.pack_size.size
+                moved_quantity = detail.count * size
+            else:
+                size = 1
+                moved_quantity = detail.count
+
+            kardex_rows.append(
+                Stock_doctument(
+                    order=self,
+                    product=product,
+                    desc=f"فروش در سفارش - {self.pk}",
+                    price=str(detail.final_price),
+                    input=0,
+                    output=moved_quantity,
+                    remaining=product.quantity,
+                )
+            )
+
         OrderDetail.objects.bulk_update(details, ['final_price'])
+        try:
+            with transaction.atomic():
+                Stock_doctument.objects.bulk_create(kardex_rows)
+        except Exception:
+            logger.exception(
+                "ثبت کاردکس سفارش %s ناموفق بود",
+                self.pk,
+            )
 
         self.receipt = receipt
         self.status = OrderStatus.objects.filter(title='خطا در تامین موجودی').first()
@@ -344,6 +416,8 @@ class Order(models.Model):
             'receipt', 'status', 'is_paid', 'payment_date',
             'postage_fee', 'finalized_price'
         ])
+
+
 
         new_notif = Notification(
             title=f' سفارش شما با شماره #{self.pk} با شکست مواجه شد.',
@@ -384,21 +458,84 @@ class Order(models.Model):
 
 
     def return_order(self):
+        kardex_rows = []
+
         for o in self.orderdetails_set.all():
             if o.product.is_byWeight:
                 o.product.q_back(o.count, o.pack_size.size)
             else:
                 o.product.q_back(o.count, 1)
+
+            if o.product.is_byWeight:
+                if not o.pack_size:
+                    raise ValueError(f"بسته‌بندی برای کالای {o.product.title} مشخص نشده است")
+                size = o.pack_size.size
+                moved_quantity = o.count * size
+            else:
+                moved_quantity = o.count
+
+            kardex_rows.append(
+                Stock_doctument(
+                    order=self,
+                    product=o.product,
+                    desc=f"مرجوعی در سفارش - {self.id}",
+                    price=str(o.final_price),
+                    input=moved_quantity,
+                    output=0,
+                    remaining=o.product.quantity + moved_quantity,
+                )
+            )
+
+        try:
+            with transaction.atomic():
+                Stock_doctument.objects.bulk_create(kardex_rows)
+        except Exception:
+            logger.exception(
+                "ثبت کاردکس سفارش %s ناموفق بود",
+                self.pk,
+            )
+
         self.is_done = True
         self.status = OrderStatus.objects.filter(title__iexact="مرجوع شده").first()
         self.save()
 
     def deny_return_order(self):
+        kardex_rows = []
         for o in self.orderdetails_set.all():
             if o.product.is_byWeight:
                 o.product.q_back(o.count, o.pack_size.size)
             else:
                 o.product.q_back(o.count, 1)
+
+            if o.product.is_byWeight:
+                if not o.pack_size:
+                    raise ValueError(f"بسته‌بندی برای کالای {o.product.title} مشخص نشده است")
+                size = o.pack_size.size
+                moved_quantity = o.count * size
+            else:
+                moved_quantity = o.count
+
+            kardex_rows.append(
+                Stock_doctument(
+                    order=self,
+                    product=o.product,
+                    desc=f"سفارش رد شده - {self.id}",
+                    price=str(o.final_price),
+                    input=moved_quantity,
+                    output=0,
+                    remaining=o.product.quantity + moved_quantity,
+                )
+            )
+
+        try:
+            with transaction.atomic():
+                Stock_doctument.objects.bulk_create(kardex_rows)
+        except Exception:
+            logger.exception(
+                "ثبت کاردکس سفارش %s ناموفق بود",
+                self.pk,
+            )
+
         self.is_done = True
         self.status = OrderStatus.objects.filter(title__iexact="رد شده").first()
         self.save()
@@ -411,11 +548,42 @@ class Order(models.Model):
 
 
     def cancel_order(self):
+        kardex_rows = []
         for o in self.orderdetails_set.all():
             if o.product.is_byWeight:
                 o.product.q_back(o.count, o.pack_size.size)
             else:
                 o.product.q_back(o.count, 1)
+
+            if o.product.is_byWeight:
+                if not o.pack_size:
+                    raise ValueError(f"بسته‌بندی برای کالای {o.product.title} مشخص نشده است")
+                size = o.pack_size.size
+                moved_quantity = o.count * size
+            else:
+                moved_quantity = o.count
+
+            kardex_rows.append(
+                Stock_doctument(
+                    order=self,
+                    product=o.product,
+                    desc=f"سفارش لغو شده - {self.id}",
+                    price=str(o.final_price),
+                    input=moved_quantity,
+                    output=0,
+                    remaining=o.product.quantity + moved_quantity,
+                )
+            )
+
+        try:
+            with transaction.atomic():
+                Stock_doctument.objects.bulk_create(kardex_rows)
+        except Exception:
+            logger.exception(
+                "ثبت کاردکس سفارش %s ناموفق بود",
+                self.pk,
+            )
+
         self.is_done = True
         self.fail_state = True
         self.status = OrderStatus.objects.filter(title__iexact="لغو شده").first()
@@ -488,3 +656,21 @@ class OrderDetail(models.Model):
     def discount_amount(self):
         return (self.product.price * self.product.offer // 100) * self.count if not self.product.is_byWeight else (self.product.price * self.product.offer // 100) * (self.count * self.pack_size.size)
 
+
+
+class Stock_doctument(models.Model):
+    order = models.ForeignKey(Order ,null=True ,blank=True ,on_delete=models.CASCADE ,db_index=True ,verbose_name='سفارش مورد نظر')
+    product = models.ForeignKey(Product ,null=False ,blank=False ,verbose_name='کالا' ,db_index=True ,on_delete=models.CASCADE)
+    desc = models.CharField(max_length=500 ,null=True ,blank=False ,verbose_name='شرح سند')
+    created_at = models.DateTimeField(auto_now_add=True ,verbose_name='تاریخ / ساعت')
+    input = models.FloatField(default=0 ,null=True ,blank=True ,verbose_name='ورودی')
+    output = models.FloatField(default=0 ,null=True ,blank=True ,verbose_name='خروجی')
+    remaining = models.FloatField(default=0 ,null=True ,blank=True ,verbose_name='باقیمانده')
+    price = models.CharField(default='' ,null=True ,blank=True ,verbose_name='مبلغ')
+
+    def __str__(self):
+        return self.desc
+
+    class Meta:
+        verbose_name = 'کاردکس'
+        verbose_name_plural = 'کاردکس کالا ها'

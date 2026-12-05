@@ -23,14 +23,15 @@
     {% include 'adminpanel_module/categories/include/popup_delete_category.html' %}
     {% include 'adminpanel_module/orders/order_receipt_gallery.html' %}
     {% include 'adminpanel_module/carousels/carousel_product_menu.html' %}
+    {% include 'adminpanel_module/product_kardex/product_search/kardex_product_search.html' %}
     <div id="overlay" class="overlay"></div>
-    {% render_partial 'adminpanel_module.views.admin_user_card_component' %}
-    {% render_partial 'adminpanel_module.views.admin_popup_user_component' %}
-    {% render_partial 'adminpanel_module.views.admin_popup_notif_component' %}
+    {% render_partial 'adminpanel_module.views.views.admin_user_card_component' %}
+    {% render_partial 'adminpanel_module.views.views.admin_popup_user_component' %}
+    {% render_partial 'adminpanel_module.views.views.admin_popup_notif_component' %}
     <div class="flex">
-        {% render_partial 'adminpanel_module.views.admin_sidebar_component' %}
+        {% render_partial 'adminpanel_module.views.views.admin_sidebar_component' %}
         <div class="w-[100%] admin-content" id="admin-content">
-            {% render_partial 'adminpanel_module.views.admin_header_component' %}
+            {% render_partial 'adminpanel_module.views.views.admin_header_component' %}
             <div class="admin-inner-content rounded-[20px] mt-18 p-[10px] bg-[var(--color3)] w-[100%]">
                 {% block admin_content %}
 

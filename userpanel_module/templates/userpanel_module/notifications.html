@@ -30,7 +30,7 @@
                 </div>
 
                 <div class="w-[100%] mt-4">
-                    {% if not notification_list %}
+                    {% if notification_list %}
                         {% for n in notification_list %}
                             <a href="{{ n.get_absolute_url }}" class="submit-btn">
                                 <div class="w-[100%] cursor-pointer relative border-t border-[var(--color11)] py-3 transition-all active:transform-[scale(0.95)] px-1 active:filter-[blur(4px)] {% if n.is_read %}opacity-[50%]{% endif %}" style="animation: load {% widthratio forloop.counter 1 80 %}ms">

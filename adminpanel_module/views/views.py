@@ -24,7 +24,7 @@ from adminpanel_module.forms import ProductAddForm, MainCategoryForm, SubCategor
     EventForm, SliderForm, CarouselForm, FAQForm
 from article_module.models import Article
 from home_module.models import SpecialEvents, LandingPage, Carousel, CarouselItem
-from order_module.models import Order, OrderStatus, PaymentMethod, Cards, PostingMethod
+from order_module.models import Order, OrderStatus, PaymentMethod, Cards, PostingMethod, Stock_doctument
 from product_module.models import Product, ProductCategory, ProductSubCategory, ProductBrand, PackageSize, \
     ProductFeature, ProductImage, ProductComment
 from product_module.views import search_product_queryset
@@ -148,7 +148,7 @@ def Products_Stats(request):
         'category_data': category_data['categories'],
         'category_max': category_data['max_count']
     }
-    return render(request ,'adminpanel_module/stats/products_stats/products_stats.html' ,context)
+    return render(request, 'adminpanel_module/stats/products_stats/products_stats.html', context)
 
 @permission_checker_decorator_factory({'permission': 'admin_index'} ,)
 def Orders_Stats(request):
@@ -164,7 +164,7 @@ def Orders_Stats(request):
         'month_orders_max': orders_data['max_orders'],
         'month_total_orders': orders_data['total_orders'],
     }
-    return render(request ,'adminpanel_module/stats/orders_stats/orders_stats.html' ,context)
+    return render(request, 'adminpanel_module/stats/orders_stats/orders_stats.html', context)
 
 
 @permission_checker_decorator_factory({'permission': 'admin_index'} ,)
@@ -177,7 +177,7 @@ def Sales_Stats(request):
         'max_sale': data['max_sale'],
         'total_sale': data['total_sale']
     }
-    return render(request ,'adminpanel_module/stats/sales_stats/sales_stats.html' ,context)
+    return render(request, 'adminpanel_module/stats/sales_stats/sales_stats.html', context)
 
 @permission_checker_decorator_factory({'permission': 'admin_index'} ,)
 def Sales_Stats_change(request):
@@ -494,6 +494,18 @@ class ProductAdd(CreateView):
             product.is_active = False
             product.save()
         product.user = self.request.user
+
+        kardex_openner = Stock_doctument(
+            order=None,
+            product=product,
+            desc=f"ثبت محصول جدید - {product.title}",
+            price=int(product.price) * product.quantity,
+            input=product.quantity,
+            output=0,
+            remaining=product.quantity,
+        )
+        kardex_openner.save()
+
         product.save()
         return super().form_valid(form)
 
@@ -527,9 +539,9 @@ class ProductEdit(UpdateView):
 
 
     def form_valid(self, form):
+        previous_quantity = self.get_object().quantity
         self.object = form.save(commit=False)
         self.object.save()
-        form.save()
 
         previous_features = ProductFeature.objects.filter(product=self.object)
         previous_features.delete()
@@ -575,6 +587,27 @@ class ProductEdit(UpdateView):
         if not product.price:
             product.is_active = False
             product.save()
+
+        output = 0
+        input = 0
+
+        if product.quantity != previous_quantity:
+            if product.quantity > previous_quantity:
+                input = product.quantity - previous_quantity
+            else:
+                output = previous_quantity - product.quantity
+
+            kardex = Stock_doctument(
+                order=None,
+                product=product,
+                desc='ویرایش مقدار محصول - افزایش' if input else 'ویرایش مقدار محصول - کاهش',
+                price=int(product.price) * product.quantity,
+                input=input,
+                output=output,
+                remaining=product.quantity,
+            )
+            kardex.save()
+
         return super().form_valid(form)
 
     def form_invalid(self, form):

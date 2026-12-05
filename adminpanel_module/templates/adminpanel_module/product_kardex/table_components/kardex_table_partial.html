@@ -1,0 +1,18 @@
+{% load poll_extras %}
+
+
+                {% if kardex_records %}
+                    {% for doc in kardex_records %}
+                        <tr class="{% if not forloop.last %} border-b border-[var(--color12)]{% endif %} text-center">
+                            <td>{{ forloop.counter|to_fanum }}</td>
+                            <td>{{ doc.created_at|default_if_none:''|show_jalali_date|to_fanum }}</td>
+                            <td>{{ doc.created_at|date:"H:i"|to_fanum }}</td>
+                            <td>{{ doc.desc|default_if_none:''|to_fanum }}</td>
+                            <td>{{ doc.input|to_fanum }}</td>
+                            <td>{{ doc.output|to_fanum }}</td>
+                            <td>{{ doc.remaining|to_fanum }}</td>
+                            <td>{{ doc.order.user|default_if_none:'-' }}</td>
+                        </tr>
+                    {% endfor %}
+                {% endif %}
+

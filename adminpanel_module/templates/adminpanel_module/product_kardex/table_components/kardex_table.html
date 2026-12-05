@@ -1,0 +1,25 @@
+{% load poll_extras %}
+    <div class="tablebox-default w-[100%] mt-2 relative hidden" style="" id="kardex-table">
+            <form method="post" id="form-product">
+            {% csrf_token %}
+                <table class="table-default" style="margin: 0">
+                    <thead class="sticky top-0">
+                        <tr class="text-center">
+                            <td class="" style="width: 1px">ردیف</td>
+                            <td>تاریخ</td>
+                            <td>ساعت</td>
+                            <td class="w-[30%]">شرح سند</td>
+                            <td>وارده</td>
+                            <td>صادره</td>
+                            <td class="text-center">تعداد مانده</td>
+                            <td>کاربر</td>
+                        </tr>
+                    </thead>
+                    <tbody id="kardex-table-partial">
+                        {% include 'adminpanel_module/product_kardex/table_components/kardex_table_partial.html' %}
+                    </tbody>
+                </table>
+        </form>
+    </div>
+
+

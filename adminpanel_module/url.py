@@ -1,7 +1,8 @@
 from django.urls import path
 
-from . import views
-from .views import FooterBoxDelete
+from adminpanel_module.views import views
+from adminpanel_module.views.views import FooterBoxDelete
+from adminpanel_module.views import reports
 
 urlpatterns = [
     path('login/' ,views.AdminLogin.as_view() , name='admin_login'),
@@ -86,5 +87,8 @@ urlpatterns = [
     path('faq/<int:pk>/edit' ,views.FaqEditQ.as_view() ,name='admin_faq_edit'),
     path('faq/<int:pk>/delete/' ,views.FaqDelete ,name='admin_faq_delete'),
     path('faq/addcategory/' ,views.FaqCategoryAdd ,name='admin_faqcategory_add'),
-    path('faq/category/<int:pk>/delete/' ,views.FaqCategoryDelete ,name='admin_faqcategory_delete')
+    path('faq/category/<int:pk>/delete/' ,views.FaqCategoryDelete ,name='admin_faqcategory_delete'),
+    path('reports/kardex/' ,reports.Kardex.as_view() ,name='admin_report_kardex'),
+    path('reports/kardex/productsearch/' ,reports.Kardex_product_search ,name='admin_report_kardex_search'),
+    path('reports/kardex/get-kardex/', reports.Get_kardex_records, name='admin_report_kardex_search'),
 ]

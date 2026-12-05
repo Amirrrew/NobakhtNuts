@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from order_module.models import OrderDetail, Order, OrderStatus, PaymentMethod, PostingMethod, Cards, DiscountCode
+from order_module.models import OrderDetail, Order, OrderStatus, PaymentMethod, PostingMethod, Cards, DiscountCode, \
+    Stock_doctument
 
 
 # Register your models here.
@@ -15,6 +16,7 @@ class OrderAdmin(admin.ModelAdmin):
 
 admin.site.register(Order, OrderAdmin)
 admin.site.register(OrderStatus)
+admin.site.register(Stock_doctument)
 admin.site.register(PaymentMethod)
 admin.site.register(PostingMethod)
 admin.site.register(Cards)
