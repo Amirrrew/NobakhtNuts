@@ -666,7 +666,7 @@ class Stock_doctument(models.Model):
     input = models.FloatField(default=0 ,null=True ,blank=True ,verbose_name='ورودی')
     output = models.FloatField(default=0 ,null=True ,blank=True ,verbose_name='خروجی')
     remaining = models.FloatField(default=0 ,null=True ,blank=True ,verbose_name='باقیمانده')
-    price = models.CharField(default='' ,null=True ,blank=True ,verbose_name='مبلغ')
+    price = models.CharField(default='',max_length=30 ,null=True ,blank=True ,verbose_name='مبلغ')
 
     def __str__(self):
         return self.desc
