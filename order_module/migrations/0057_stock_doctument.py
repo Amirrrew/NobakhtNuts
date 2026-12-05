@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
                 ('output', models.IntegerField(blank=True, default=0, null=True, verbose_name='خروجی')),
                 ('remaining', models.IntegerField(blank=True, default=0, null=True, verbose_name='باقیمانده')),
                 ('price', models.CharField(blank=True, default='', null=True, verbose_name='مبلغ')),
-                ('order', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='order_module.order', verbose_name='سفارش مورد نظر')),
+                ('order', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='order_module.order', null=True ,blank=True , verbose_name='سفارش مورد نظر')),
                 ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='product_module.product', verbose_name='کالا')),
             ],
             options={
