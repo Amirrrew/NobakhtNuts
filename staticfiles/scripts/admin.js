@@ -314,6 +314,17 @@ let Product_To_Carousel = (action) => {
     }
 }
 
+let Product_To_Kardex = (action) => {
+    const menu = document.getElementById('kardex-product-menu')
+    if (action === true) {
+        menu.classList.replace('hidden' ,'centerbox')
+        document.getElementById('product-search-kardex').focus()
+    }
+    else {
+        menu.classList.replace('centerbox' ,'hidden')
+    }
+}
+
 let carousel_partial= document.getElementById('carousel-partial')
 let Carousel_grab_item = (carousel_pk ,product_pk ,action) => {
     loader.style = 'display:block;'
@@ -333,4 +344,36 @@ let Carousel_grab_item = (carousel_pk ,product_pk ,action) => {
 let SignToUser = (pk) => {
     loader.style.display = 'block';
     window.location.href = `/adminpanel/users/signtouser/?user_pk=${pk}`;
+}
+
+let Get_kardex_records = (product_id) => {
+    let table_partial = document.getElementById('kardex-table-partial')
+    let table = document.getElementById('kardex-table')
+    let empty = document.getElementById('kardex-empty-state')
+    let btn_kardex = document.getElementById('kardex-btn')
+
+    clearTimeout(search_timeout);
+
+    if (controller) {
+        controller.abort();
+    }
+    controller = new AbortController();
+
+    loader.style = 'display: block'
+    search_timeout = setTimeout(() => {
+        let q = product_id
+        fetch('/adminpanel/reports/kardex/get-kardex/' + `?q=${q}` ,{signal: controller.signal}).then(res => res.json()).then(
+            data => {
+                data.data_length > 0 ? table_partial.innerHTML = data.html : table_partial.innerHTML = `<div class="mt-5 text-center w-[100%] mb-3">رکوردی یافت نشد!</div>`
+                document.getElementById('product-titlebar').classList.replace('hidden' ,'flex')
+                document.getElementById('product-title').innerHTML = data.product_title
+            }
+        ).finally(() => {
+            loader.style = 'display: none'
+            btn_kardex.style = 'display: flex;'
+            empty.classList.replace('centerbox' ,'hidden')
+            Product_To_Kardex(false)
+            table.classList.remove('hidden')
+        })
+    } ,700)
 }

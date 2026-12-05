@@ -1363,7 +1363,7 @@ input[type="number"] {
 
 .btn-defIconFlex2 {
     border-radius: 10px;
-    background-color: var(--color8);
+    background-color: var(--color19);
     color: var(--color2);
     transition: 200ms;
     cursor: pointer;
@@ -1371,7 +1371,7 @@ input[type="number"] {
     text-align: center;
     height: 40px;
     padding: 8px 10px;
-    border: 2px solid transparent;
+    border: 2px solid var(--color20);
 }
 
 .btn-defIconFlex2:hover {

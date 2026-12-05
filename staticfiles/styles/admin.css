@@ -126,7 +126,7 @@ body {
 }
 
 .sidebar-admin-option:hover {
-    background-color: var(--color12);
+    background-color: var(--color19);
     border: 1px solid #faf7f7;
 }
 
@@ -242,7 +242,7 @@ body:has(#admin-searchbox input:focus) .overlay {
 
 .admin-widget-medium {
     width: 50%;
-    border: 1px solid var(--color11);
+    border: 2px solid var(--color20);
     border-radius: 15px;
     padding: 20px;
     overflow: hidden;
@@ -383,7 +383,7 @@ body:has(#admin-searchbox input:focus) .overlay {
 .admin-widget-small {
     min-width: 200px;
     height: 50%;
-    border: 1px solid var(--color11);
+    border: 2px solid var(--color20);
     border-radius: 15px;
     padding: 15px;
     overflow: hidden;
@@ -410,7 +410,7 @@ body:has(#admin-searchbox input:focus) .overlay {
 .tablebox-default {
     width: 100%;
     height: auto;
-    border: 1px solid var(--color11);
+    border: 2px solid var(--color20);
     border-radius: 15px;
     padding: 15px;
     position: relative;
@@ -424,8 +424,12 @@ body:has(#admin-searchbox input:focus) .overlay {
 }
 
 .table-default thead {
-    color: var(--color10);
+    color: var(--color7);
     border-bottom: 1px solid var(--color11);
+}
+
+.table-default thead td {
+    padding-bottom: 15px;
 }
 
 .table-default table {
@@ -676,10 +680,6 @@ body:has(#admin-searchbox input:focus) .overlay {
     transition: 300ms;
 }
 
-.quick-access:hover {
-    background-color: rgba(244, 244, 244, 0.43);
-}
-
 .sales-stats-option:hover {
     transform: scale(0.98);
     border: 1px solid var(--color11);
@@ -729,6 +729,7 @@ body:has(#admin-searchbox input:focus) .overlay {
 
 .carousel-product-overlay {
     background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
 }
 
 .carousel-product-menu {
@@ -741,4 +742,9 @@ body:has(#admin-searchbox input:focus) .overlay {
     position: relative;
     overflow-x: hidden;
     padding: 10px;
+}
+
+.cat-opt {
+    background-color: var(--color19);
+    border: 1px solid var(--color20);
 }
