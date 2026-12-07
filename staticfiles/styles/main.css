@@ -2140,12 +2140,19 @@ header .category-menu {
 .side-menu-emoji {
     font-size: 20px;
     margin-top: -5px;
-    background-color: var(--color9);
+    background-color: var(--color11);
     width: 30px;
     height: 30px;
     border-radius: 10px;
     text-align: center;
-    padding-top: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.side-menu-emoji img {
+    width: 20px;
+    height: 20px;
 }
 
 
