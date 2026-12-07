@@ -499,12 +499,13 @@ input[type="number"] {
 
     body .special-carousel-sidebanner {
         position: absolute;
-        height: 550px;
+        height: 200px;
         width: 100%;
     }
 
     body .carousel-banner {
         border-radius: 0;
+        height: 415px;
     }
 
     .carousel-banner .carousel-banner-content {
@@ -518,7 +519,7 @@ input[type="number"] {
         margin-right: 20px;
     }
     body .special-carousel {
-        margin-top: 40px;
+        margin-top: 20px;
         padding: 0 10px;
     }
 

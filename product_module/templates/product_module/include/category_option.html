@@ -4,7 +4,9 @@
 
     <a onclick="Showloader(3000)" href="{{ cat.get_absolute_url }}" class="{% if cat.id == current_category.id %}active-category {% else %} category-option {% endif %} category-option-related flex-nowrap p-2 swiper-slide relative" style="">
         <div class="flex gap-2">
-            <div class="emoji-card text-2xl bg-[var(--color12)] centerbox items-center pt-1.5 w-15 h-15 rounded-xl">{{ cat.emoji }}</div>
+            <div class="emoji-card text-2xl bg-[var(--color12)] centerbox items-center pt-1 w-15 h-15 rounded-xl">
+                <img class="w-[50%]" src="{% if cat.image %}{{ cat.image.url }}{% endif %}" alt="{{ cat.title }}">
+            </div>
             <div class="mt-2 text-nowrap">
                 <div class="text-xl">{{ cat.title }}</div>
                 <div class="cat-sub flex gap-1 text-sm text-[var(--color10)] mt-[-3px]"><div class="text-">{{ cat.subcategory.count|to_fanum }}</div> زیر شاخه</div>
