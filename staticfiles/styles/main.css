@@ -787,6 +787,10 @@ input[type="number"] {
         font-size: 25px;
         margin: 7px;
     }
+
+    body .slider-buttons {
+        display: none;
+    }
     body .btn-more-prd {
         width: 40px;
         height: 40px;
