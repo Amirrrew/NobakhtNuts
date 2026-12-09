@@ -209,9 +209,10 @@ class YaldaProducts(ListView):
         .annotate(comments_total=Count('comment_set' ,distinct=True),rating_avarage=Avg('comment_set__rating'))
         .order_by('-chosen','?'))
 
-        return queryset
-
-
+        return filter_products(
+            self.request,
+            queryset
+        )
 
 
 def like_comment(request: HttpRequest):
