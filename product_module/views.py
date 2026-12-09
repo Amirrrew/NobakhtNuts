@@ -192,6 +192,28 @@ def delete_comment(self ,id):
         return redirect('home')
 
 
+class YaldaProducts(ListView):
+    model = Product
+    template_name = 'product_module/events/yalda_grid.html'
+    paginate_by = 60
+    context_object_name = "products"
+
+    def get_queryset(self ,*args ,**kwargs):
+        queryset = (Product.objects.filter(
+            is_active=True,
+            is_deleted=False,
+            category__is_active=True,
+            is_yalda=True
+        ).select_related('category','category__main_category' ,'brand')
+        .prefetch_related('packs' ,Prefetch('product_image' ,queryset=ProductImage.objects.order_by('-is_Main' ,'id'),to_attr='prefetched_images'))
+        .annotate(comments_total=Count('comment_set' ,distinct=True),rating_avarage=Avg('comment_set__rating'))
+        .order_by('-chosen','?'))
+
+        return queryset
+
+
+
+
 def like_comment(request: HttpRequest):
     comment_id = request.GET.get('id')
 

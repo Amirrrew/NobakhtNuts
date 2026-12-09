@@ -9,5 +9,6 @@ urlpatterns = [
     path('details/<int:id>/delete' ,views.delete_comment ,name='comment_delete'),
     path('search/' ,views.search_product ,name='search_products'),
     path('likecomment/' , views.like_comment ,name='like_comment'),
+    path('events/yalda/' ,views.YaldaProducts.as_view() ,name='product_grid_yalda')
 
 ]

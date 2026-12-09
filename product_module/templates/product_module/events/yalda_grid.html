@@ -1,0 +1,173 @@
+{% extends 'index.html' %}
+{% load static %}
+{% load poll_extras %}
+{% load render_partial %}
+
+{% block page_title %}
+    محصولات ویژه شب یلدا
+{% endblock %}
+
+{% block topbar_title %}
+    محصولات یلدایی
+{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="محصولات یلدایی ،خرید شب یلدا ،شب یلدا ،خرید برای شب یلدا ،خرید یلدا از خشکبار نوبخت ،آجیل شب یلدا ،آیتم های یلدایی ،پشت زیک ،بئودونه ،میسه گنده ،خرید یلدا از خشکبار نوبخت ،برنج و خشکبار نوبخت ،شب یلدا قائمشهر"/>
+    <script src="{% static 'wwwroot/swiperslider/js/swiper.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'wwwroot/swiperslider/css/swiper.css' %}"/>
+    <link rel="stylesheet" href="{% static 'styles/events/yalda.css' %}"/>
+{% endblock %}
+
+{% block page_content %}
+    <div class="yalda-grid" style="padding-top: 150px">
+        <div class="prd-grid">
+            <div class="centerbox">
+                <div class="w-[100%] text-center">
+                    <div class="yalda-banner">
+                        <div class="centerbox">
+                            <div style="background-color: var(--color19); border: 2px solid var(--color20); width: 80px; height: 80px;" class="rounded-3xl centerbox p-1 items-center relative yalda-image-card">
+                                <div class="content w-[100%] h-[100%]" style="width: 100%; background-color: var(--color12); backdrop-filter: blur(0px); border-radius: 18px"><img alt="yalda-theme" class="w-[90%] " src="{% static 'media/posters/yalda/yalda-theme-poster.webp' %}"></div>
+                            </div>
+                        </div>
+                        <h1 class="productgrid-title text-6xl relative font-semibold mt-5">محصولات یلدایی</h1>
+                        {% if products %}
+                            <p class="text-sm text-[var(--color10)]">{{ page_obj.paginator.count|to_fanum }} محصول</p>
+                        {% endif %}
+                    </div>
+
+    {#                    <div class="product-grid-category-box w-[100%]" style="">#}
+    {#                        <div>#}
+    {#                            <div class="flex gap-2 text-[var(--color7)] items-center">#}
+    {#                                <a class="hover:text-[var(--color6)] transition-all" href="{% url 'home' %}">خانه</a>#}
+    {#                                <i class="fa fa-angle-left text-xs mt-[-2px]"></i>#}
+    {#                                <a class="hover:text-[var(--color6)] transition-all" href="{% url 'all_products_page' %}">محصولات</a>#}
+    {#                                {% if current_category %}#}
+    {#                                    <i class="fa fa-angle-left text-xs mt-[-2px]"></i>#}
+    {#                                    <a class="hover:text-[var(--color6)] transition-all" href="{% url 'all_products_page' %}">{{ current_category.title }}</a>#}
+    {#                                {% endif %}#}
+    {#                            </div>#}
+    {#                            <div class="flex items-center gap-3 mt-2">#}
+    {#                                <div class="product-grid-iconbox">#}
+    {#                                    {% if current_category.image %}#}
+    {#                                        <img src="{{ current_category.image.url }}" alt="{{ current_category.title }}">#}
+    {#                                    {% endif %}#}
+    {#                                </div>#}
+    {#                                <div class="relative">#}
+    {#                                    <h1 class="font-semibold text-6xl">{{ current_category.title }}</h1>#}
+
+    {#                                </div>#}
+    {#                            </div>#}
+    {#                        </div>#}
+    {#                    </div>#}
+                </div>
+            </div>
+        </div>
+
+        <div id="product_grid" class="centerbox w-[100%] relative mt-10">
+            <div class="product-grid flex w-[100%] gap-5">
+                <div class="relative pr-5">
+                </div>
+                <div class="w-[100%]">
+                    {% if products.count > 0 %}
+                    <div style="" class="search-grid {% if products.count < 3 %} product-grid-low {% endif %} gap-3">
+                        {% for p in products %}
+                            {% include 'product_module/include/product_card.html' %}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                        <div class="centerbox mt-30">
+                            <div class=" text-center w-[100%]">
+                                <div class="centerbox">
+                                <img loading="eager" class="w-[200px]" alt="محصولی پیدا نشد" src="{% static 'media/icons/package.webp' %}">
+                            </div>
+                            <div class="text-4xl mt-4">
+                                ای بــــابــــا !
+                            </div>
+                            <div class="text-[var(--color6)]">
+                                محصولی پیدا نشد
+                            </div>
+                            <div class="centerbox mt-2">
+                                <a href="{% url 'all_products_page' %}">
+                                    <button class="btn-defIconFlex">
+                                        <svg id="Search" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M11.5139 2.20227C6.51788 2.20227 2.45288 6.26727 2.45288 11.2643C2.45288 16.2603 6.51788 20.3243 11.5139 20.3243C16.5099 20.3243 20.5749 16.2603 20.5749 11.2643C20.5749 6.26727 16.5099 2.20227 11.5139 2.20227Z" fill="#c5b8b4"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M20.1373 17.9767C19.0833 17.9767 18.2253 18.8327 18.2253 19.8867C18.2253 20.9407 19.0833 21.7977 20.1373 21.7977C21.1903 21.7977 22.0473 20.9407 22.0473 19.8867C22.0473 18.8327 21.1903 17.9767 20.1373 17.9767Z" fill="#c5b8b4"></path>
+                                        </svg>
+                                        <div>
+                                            گشتن دیگر دسته بندی ها
+                                        </div>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                        </div>
+
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        <ul class="centerbox gap-2 mt-10 flex-wrap">
+            {% if page_obj.has_previous %}<a href="?{% query_transform page=page_obj.previous_page_number %}"><button class="rounded-xl bg-[var(--color12)] w-8 h-8 m-1 cursor-pointer text-[var(--color6)]"><i class="fa fa-arrow-right text-sm mt-1"></i></button></a>{% endif %}
+            <div class="flex gap-2">
+                {% for page_index in paginator.page_range %}
+                    <a class="" href="?{% query_transform page=page_index %}"><li class="{% if page_index == page_obj.number %}bg-[var(--color6)] text-[var(--color3)]{% endif %} pt-2 cursor-pointer transition-all px-4 rounded-lg hover:bg-[var(--color12)] hover:text-[var(--color2)]">{{ page_index|to_fanum }}</li></a>
+                {% endfor %}
+            </div>
+            {% if page_obj.has_next %}<a href="?{% query_transform page=page_obj.next_page_number %}"><button class="rounded-xl bg-[var(--color12)] w-8 h-8 m-1 cursor-pointer text-[var(--color6)]"><i class="fa fa-arrow-left text-sm mt-1"></i></button></a>{% endif %}
+        </ul>
+    {% endif %}
+
+
+    
+    <script>
+
+
+    const swiper = new Swiper(".swiper-category", {
+        slidesPerView: {{ category.count }},
+        spaceBetween: 10,
+
+        navigation: {
+            nextEl: "#swiper-button-next",
+            prevEl: "#swiper-button-prev",
+        },
+
+        autoplay: {
+            pauseOnMouseEnter: true
+        },
+        speed: 500,
+
+
+        breakpoints: {
+            320: {
+                slidesPerView: 2.2
+            },
+            600: {
+                slidesPerView: 3.5
+            },
+            800: {
+                slidesPerView: 4.5
+            },
+            990: {
+                slidesPerView: 5.5
+            },
+            1300: {
+                slidesPerView: 6.5,
+            }
+        },
+    });
+
+    const activeSlide = document.querySelector(".swiper-category .swiper-slide.active-category");
+
+    if (activeSlide) {
+        const index = [...activeSlide.parentNode.children].indexOf(activeSlide);
+        swiper.slideTo(index, 0);
+        swiper.autoplay = false
+    }
+
+
+
+    </script>
+{% endblock %}

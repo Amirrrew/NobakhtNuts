@@ -2293,6 +2293,7 @@ header .category-menu {
     position: relative;
     padding: 10px;
     display: block;
+    z-index: 2;
 }
 
 /*.product-card:hover .product-card-imagebox {*/

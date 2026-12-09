@@ -1,5 +1,6 @@
     {% extends 'adminpanel_module/shared/base-admin.html' %}
     {% load poll_extras %}
+    {% load static %}
 
 
     {% block admin_title %}
@@ -266,6 +267,20 @@
                         </div>
                         <div class="mt-1 text-[var(--color10)]">
                             در صورت فعال بودن، یک لیبل در بالای کارت محصول ظاهر میشود که نشان دهنده ی این است مه کاربرانی که فقط در قائمشهر حضور دارند قادر به خرید این محصول هستند.
+                        </div>
+                        <div class="flex justify-between mt-5">
+                            <div class="flex gap-1">
+                                <h1 class="text-xl font-semibold">یلدایی</h1>
+                                <img alt="yalda" style="width: 30px; height: 20px" src="{% static 'media/posters/yalda/yalda-theme-poster.webp' %}">
+
+                            </div>
+                            <label class="switch">
+                              <input type="checkbox" name="is_yalda" {% if product.is_yalda %}checked{% endif %}>
+                              <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="mt-1 text-[var(--color10)]">
+                            آیتم هایی که در ایونت یلدایی لیست میشوند
                         </div>
                         {% if edit_view %}
                             <div class="flex justify-between mt-3 border-t border-[var(--color11)] pt-2">

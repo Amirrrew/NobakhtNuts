@@ -1,6 +1,6 @@
 .galaxy-btn {
   /* Scoped Variables */
-  --btn-bg: var(--color19);
+  --btn-bg: var(--color12);
   --btn-text: #ffffff;
   --btn-primary: #ed6262; /* Purple */
   --btn-secondary: #ba4e3e; /* Blue */
@@ -28,7 +28,7 @@
 }
 
 /* --- Interior Content --- */
-.galaxy-btn__content {
+.galaxy-btn__content ,.yalda-image-card .content {
   display: flex;
   align-items: center;
   gap: 0.75em;
@@ -39,6 +39,7 @@
   text-transform: uppercase;
   color: black;
 }
+
 
 /* SVG Icon Styling */
 .galaxy-btn__icon {
@@ -54,7 +55,7 @@
 }
 
 /* --- The Rotating Gradient Border (The Nebula) --- */
-.galaxy-btn::before {
+.galaxy-btn::before ,.yalda-image-card:before {
   content: "";
   position: absolute;
   inset: -100px; /* Border width */
@@ -64,7 +65,6 @@
     var(--btn-bg) 0deg,
     var(--btn-primary) 60deg,
     var(--btn-secondary) 120deg,
-    var(--btn-bg) 180deg,
     var(--btn-accent) 240deg,
     var(--btn-primary) 300deg,
     var(--btn-bg) 360deg
@@ -73,7 +73,18 @@
   animation: rotate-nebula 4s linear infinite;
   filter: blur(8px); /* Soften for glow effect */
   opacity: 1;
+
   transition: opacity 0.3s ease;
+}
+
+.yalda-image-card {
+    --btn-bg: var(--color12);
+  --btn-text: #ffffff;
+  --btn-primary: #ed6262; /* Purple */
+  --btn-secondary: #ba4e3e; /* Blue */
+  --btn-accent: #aee69e; /* Pink */
+  z-index: 1;
+  overflow: hidden;
 }
 
 /*.galaxy-btn:hover::before {*/
@@ -142,10 +153,11 @@
   display: flex;
   justify-content: center;
   background-color: #ffffff;
-  background-image: radial-gradient(var(--color11) 2px, transparent 0);
+  background-image: radial-gradient(rgba(52, 41, 41, 0.16) 2px, transparent 0);
   background-size: 30px 30px;
   background-position: -5px -5px;
   align-items: center;
+  position: relative;
 }
 
 .yalda-landing:after {
@@ -168,9 +180,9 @@
 
 .yalda-landing-overlay {
   width: 100%;
-  height: 100vh;
+  height: 100%;
   position: absolute;
-  top: 00px;
+  top: 0;
   justify-content: center;
   align-items: center;
   display: flex;
@@ -221,11 +233,12 @@
 
   body .yalda-landing-overlay {
     opacity: 0.3;
+    top: -100px;
   }
 
   .yalda-landing-title {
-    font-size: 75px;
-    padding: 0 20px;
+    font-size: 70px;
+    padding: 0 10px;
   }
 }
 
@@ -236,3 +249,36 @@
 .second {
   margin-right: 200px;
 }
+
+
+.yalda-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(52, 41, 41, 0.07) 2px, transparent 0);
+  background-size: 30px 30px;
+  background-position: -5px -5px;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.yalda-grid:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 200px;
+  z-index: 1;
+  background: linear-gradient(to bottom , rgb(255, 255, 255),transparent);
+}
+
+
+.yalda-grid:after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 200px;
+  z-index: 1;
+  background: linear-gradient(to top , rgb(255, 255, 255),transparent);
+}
+

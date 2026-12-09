@@ -136,7 +136,7 @@ class Product(models.Model):
     label = models.CharField(max_length=100 ,null=True ,blank=True ,verbose_name='لیبل کالا برای کارت محصول')
     chosen = models.BooleanField(default=False,db_index=True ,verbose_name='محصول برگزیده')
     only_in_qaemshahr = models.BooleanField(default=False ,db_index=True ,verbose_name='فقط در قائمشهر')
-
+    is_yalda = models.BooleanField(default=False ,db_index=True ,verbose_name='آیتم یلدایی')
 
 
 
