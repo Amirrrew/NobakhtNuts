@@ -1,0 +1,230 @@
+.galaxy-btn {
+  /* Scoped Variables */
+  --btn-bg: var(--color19);
+  --btn-text: #ffffff;
+  --btn-primary: #ed6262; /* Purple */
+  --btn-secondary: #ba4e3e; /* Blue */
+  --btn-accent: #aee69e; /* Pink */
+  padding: 0.8em 2em;
+  height: 50px;
+  border-radius: 10px;
+  background: var(--btn-bg);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Accessible Focus State */
+.galaxy-btn:focus-visible {
+  outline: 5px solid var(--btn-primary);
+  outline-offset: 4px;
+}
+
+/* Active Click State */
+.galaxy-btn:active {
+  transform: scale(0.96);
+}
+
+/* --- Interior Content --- */
+.galaxy-btn__content {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  position: relative;
+  z-index: 2;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: black;
+}
+
+/* SVG Icon Styling */
+.galaxy-btn__icon {
+  width: 1.25em;
+  height: 1.25em;
+  transition: transform 0.3s ease;
+  fill: var(--btn-text);
+}
+
+/* Hover: Move Icon */
+.galaxy-btn:hover .galaxy-btn__icon {
+  transform: translateX(0.25em) rotate(-10deg);
+}
+
+/* --- The Rotating Gradient Border (The Nebula) --- */
+.galaxy-btn::before {
+  content: "";
+  position: absolute;
+  inset: -100px; /* Border width */
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    var(--btn-bg) 0deg,
+    var(--btn-primary) 60deg,
+    var(--btn-secondary) 120deg,
+    var(--btn-bg) 180deg,
+    var(--btn-accent) 240deg,
+    var(--btn-primary) 300deg,
+    var(--btn-bg) 360deg
+  );
+  border-radius: 30px;
+  animation: rotate-nebula 4s linear infinite;
+  filter: blur(8px); /* Soften for glow effect */
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/*.galaxy-btn:hover::before {*/
+/*  opacity: 1;*/
+/*  animation-duration: 2s; !* Speed up on hover *!*/
+/*}*/
+
+/* Mask to create the inner dark area (Simulates border) */
+.galaxy-btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px; /* Inner spacing */
+  background: var(--btn-bg);
+  border-radius: 0.6em; /* Slightly smaller radius */
+  z-index: 1;
+}
+
+/* --- Internal Star Animation --- */
+.galaxy-btn__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      white 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(circle at 80% 70%, white 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 80%, white 0.5px, transparent 1px);
+  background-size: 120% 120%;
+  opacity: 0.3;
+  transition:
+    opacity 0.3s ease,
+    background-position 0.3s ease;
+}
+
+.galaxy-btn:hover .galaxy-btn__stars {
+  opacity: 0.8;
+  animation: star-drift 5s linear infinite alternate;
+}
+
+/* --- Keyframes --- */
+@keyframes rotate-nebula {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes star-drift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1) translate(-2%, -2%);
+  }
+}
+
+
+.yalda-landing {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: #ffffff;
+  background-image: radial-gradient(var(--color11) 2px, transparent 0);
+  background-size: 30px 30px;
+  background-position: -5px -5px;
+  align-items: center;
+}
+
+.yalda-landing:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(to bottom ,#fff ,transparent);
+}
+
+.yalda-landing:before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(to top ,#fff ,transparent);
+}
+
+.yalda-landing-overlay {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 00px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  z-index: 2;
+}
+
+.yalda-landing-image {
+  width: 150px;
+  height: 150px;
+  background-color: var(--color19);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
+  backdrop-filter: blur(30px);
+  border: 3px solid var(--color20);
+  position: relative;
+}
+
+@keyframes floating-card {
+  0% {top: 0;}
+  50% {top: 30px;}
+  100% {top: 0;}
+}
+
+@media screen and (max-width: 1000px) {
+  body .yalda-landing-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  body .yalda-landing-image img {
+    max-width: 70px;
+    max-height: 70px;
+  }
+
+  body .first {
+    margin-left: 100px;
+  }
+
+  body .second {
+    margin-right: 50px;
+  }
+
+
+  body .yalda-landing-overlay {
+    opacity: 0.5;
+  }
+}
+
+.first {
+  margin-left: 300px;
+}
+
+.second {
+  margin-right: 200px;
+}

@@ -1,0 +1,75 @@
+{% load static %}
+{% load poll_extras %}
+
+<div class="yalda-landing" >
+    <div class="yalda-landing-content" style="z-index: 3">
+        <div class="centerbox">
+            <div class="home-landing-pill">
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="#978f8f" d="M12.2 22c4.53 0 8.45-2.91 9.76-7.24c.11-.35.01-.74-.25-1s-.64-.36-1-.25c-.78.23-1.58.35-2.38.35c-4.52 0-8.2-3.68-8.2-8.2c0-.8.12-1.6.35-2.38a1.002 1.002 0 0 0-1.25-1.25A10.17 10.17 0 0 0 2 11.8C2 17.42 6.58 22 12.2 22" />
+                    </svg>
+                </div>
+                <h5 class="font-semibold">بلندترین شب سال!!</h5>
+            </div>
+        </div>
+        <h3 class="home-landing-title text-center text-8xl font-semibold mt-5" style="">
+            سفره یلدایی تو
+            <em class="home-landing-highlight">رنگی تر</em>
+            کن!!!
+        </h3>
+        <div class="centerbox">
+            <p class="home-landing-undertext relative mt-2 text-center px-3">
+                    با خرید آجیل و تنقلات با کیفیت برای یلدا، یه شب به یاد موندنی بساز!!! ما در اینجا، یعنی خشکبار نوبخت طیف گسترده ای از محصولات یلدایی براتون آماده کردیم که خریدی با خیال آسوده تر داشته باشید!!
+            </p>
+        </div>
+        <div class="centerbox mt-3 gap-2" style="animation: load 600ms">
+                <a href="" class="galaxy-btn">
+                  <span class="galaxy-btn__content">
+                    <span class="galaxy-btn__text">محصولات یلدایی</span>
+                      <i class="fa fa-arrow-left"></i>
+                  </span>
+                  <span class="galaxy-btn__glow"></span>
+                  <span class="galaxy-btn__stars"></span>
+                </a>
+            <a href="{% url 'support_page' %}" class="btn-defIconFlex" style="height: 50px; padding: 14px 20px; border-radius: 15px;">
+                تماس با ما
+            </a>
+        </div>
+    </div>
+    <div class="yalda-landing-overlay">
+        <div class="w-[80%]">
+            <div class="flex justify-end first">
+                <div class="yalda-landing-image" style="transform: rotate(-10deg); animation: floating-card 5s infinite;">
+                    <img alt="yalda-landing" style="width: 130px; height: 80px" src="{% static 'media/posters/yalda/yalda-theme-poster.webp' %}">
+                </div>
+            </div>
+            <div class="flex">
+                <div class="yalda-landing-image" style="transform: rotate(30deg); animation: floating-card 4s infinite;">
+                    <img alt="yalda-landing" style="width: 130px; height: 80px" src="{% static 'media/posters/yalda/yalda-theme-poster.webp' %}">
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <div class="yalda-landing-image" style="transform: rotate(-30deg); animation: floating-card 7s infinite;">
+                    <img alt="yalda-landing" class="mt-[-5px]" style="width: 100px; height: 100px" src="{% static 'media/posters/yalda/mise-gende.webp' %}">
+                </div>
+            </div>
+            <div class="flex second">
+                <div class="yalda-landing-image" style="transform: rotate(10deg); animation: floating-card 4.6s infinite;">
+                    <img alt="yalda-landing" class="mt-[-5px]" style="width: 100px; height: 100px" src="{% static 'media/posters/yalda/peshte-zik.webp' %}">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{#                <a href="" class="galaxy-btn">#}
+{#                  <span class="galaxy-btn__content">#}
+{#                    <span class="galaxy-btn__text">محصولات یلدایی</span>#}
+{#                      <i class="fa fa-arrow-left"></i>#}
+{#                  </span>#}
+{#                  <span class="galaxy-btn__glow"></span>#}
+{#                  <span class="galaxy-btn__stars"></span>#}
+{#                </a>#}

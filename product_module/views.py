@@ -25,7 +25,7 @@ from utils.my_decorators import filter_products
 class ProductListView(ListView):
     model = Product
     template_name = 'product_module/product_grid.html'
-    paginate_by = 24
+    paginate_by = 60
     context_object_name = "products"
     def get_queryset(self):
         queryset = (Product.objects.filter(

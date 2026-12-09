@@ -108,7 +108,7 @@ input[type="number"] {
     --color16: rgba(246, 241, 241, 0.89);
     --color17: rgba(198, 175, 175, 0.15);
     --color18: rgb(250, 246, 246);
-    --color19: rgba(181, 157, 157, 0.04);
+    --color19: #FCFBFB;
     --color20: rgba(90, 68, 68, 0.05);
     --header-bg: rgba(255, 255, 255, 0.78);
     --color-footer: #e8e3e3;
@@ -582,6 +582,8 @@ input[type="number"] {
         width: 350px;
         height: 350px;
     }
+
+
 }
 
 @media screen and (max-width: 890px) {
@@ -601,9 +603,9 @@ input[type="number"] {
         display: block;
     }
 
-    body .home-landing-title {
-        font-size: 50px;
-    }
+    /*body .home-landing-title {*/
+    /*    font-size: 50px;*/
+    /*}*/
 
     body .home-landing-textbox {
         margin-top: 20px;
@@ -947,6 +949,12 @@ input[type="number"] {
         justify-content: center;
     }
 
+    body .product-grid-iconbox {
+        width: 100px;
+        height: 100px;
+        right: 20px;
+        top: -20px;
+    }
 }
 
 @media screen and (max-width: 550px) {
@@ -1389,18 +1397,21 @@ input[type="number"] {
 
 .btn-slider {
     border-radius: 10px;
-    background-color: var(--color12);
+    background-color: var(--color19);
+    border: 2px solid var(--color20);
     color: var(--color3);
     transition: 200ms;
     cursor: pointer;
     display: flex;
     text-align: center;
     height: 40px;
-    padding: 8px 8px;
+    min-width: 40px;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-slider:hover {
-    background-color: var(--color11);
+    background-color: var(--color12);
 }
 
 .btn-slider:active {
@@ -4512,4 +4523,29 @@ body .swiper-pagination-bullet-active {
         transition: none;
         top: 0;
     }
+}
+
+.product-grid-iconbox {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    background-color: var(--color19);
+    border: 3px solid var(--color20);
+    backdrop-filter: blur(20px);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.product-grid-iconbox img {
+    width: 60%;
+    height: 60%;
+}
+
+.product-grid-category-box {
+    width: 100%;
+    padding: 20px;
+    background-color: var(--color19);
+    border: 2px solid var(--color20);
+    border-radius: 20px;
 }

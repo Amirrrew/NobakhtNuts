@@ -36,7 +36,7 @@
                         </div>
                     {% endif %}
                 </div>
-                <h1 class="productgrid-title text-6xl relative font-semibold mt-5" style="animation: load8 500ms">
+                <h1 class="productgrid-title text-6xl relative font-semibold mt-5">
                     {% if request.GET.q %}
                         <span class="">
                             {{ title_prd }}
@@ -66,8 +66,32 @@
                         <span class="sr-only">خرید {{ title_prd }} از برنج و خشکبار نوبخت</span>
                     {% endif %}
                 </h1>
+{#                    <div class="product-grid-category-box w-[100%]" style="">#}
+{#                        <div>#}
+{#                            <div class="flex gap-2 text-[var(--color7)] items-center">#}
+{#                                <a class="hover:text-[var(--color6)] transition-all" href="{% url 'home' %}">خانه</a>#}
+{#                                <i class="fa fa-angle-left text-xs mt-[-2px]"></i>#}
+{#                                <a class="hover:text-[var(--color6)] transition-all" href="{% url 'all_products_page' %}">محصولات</a>#}
+{#                                {% if current_category %}#}
+{#                                    <i class="fa fa-angle-left text-xs mt-[-2px]"></i>#}
+{#                                    <a class="hover:text-[var(--color6)] transition-all" href="{% url 'all_products_page' %}">{{ current_category.title }}</a>#}
+{#                                {% endif %}#}
+{#                            </div>#}
+{#                            <div class="flex items-center gap-3 mt-2">#}
+{#                                <div class="product-grid-iconbox">#}
+{#                                    {% if current_category.image %}#}
+{#                                        <img src="{{ current_category.image.url }}" alt="{{ current_category.title }}">#}
+{#                                    {% endif %}#}
+{#                                </div>#}
+{#                                <div class="relative">#}
+{#                                    <h1 class="font-semibold text-6xl">{{ current_category.title }}</h1>#}
+
+{#                                </div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
                 {% if products %}
-                    <h2 class=" text-[var(--color10)]">{{ page_obj.paginator.count|to_fanum }} محصول</h2>
+                    <p class="text-sm text-[var(--color10)]">{{ page_obj.paginator.count|to_fanum }} محصول</p>
                 {% endif %}
             </div>
         </div>
@@ -75,7 +99,6 @@
 
     {% if not request.GET.q %}
         <div class="centerbox">
-
                 <div class="centerbox w-[97%] gap-2 mt-5">
                         <button class="btn-slider btn-slider-cat mt-4.5" id="swiper-button-prev">
                             <svg id="Arrow - Left" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
