@@ -11,14 +11,13 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.views import View
 from django.views.generic import ListView, DetailView
-from sqlparse.sql import Where
 from unicodedata import category
 
 from order_module.models import Order
 from product_module.form import ProductCommentForm
 from product_module.models import Product, ProductCategory, ProductSubCategory, ProductBrand, ProductComment, \
     ProductImage
-from django.db.models import Q, Prefetch, Count, Avg, F, IntegerField ,Case ,When ,Value
+from django.db.models import Q, Prefetch, Count ,Avg ,F
 
 from utils.my_decorators import filter_products
 
@@ -207,11 +206,7 @@ class YaldaProducts(ListView):
             is_yalda=True
         ).select_related('category','category__main_category' ,'brand')
         .prefetch_related('packs' ,Prefetch('product_image' ,queryset=ProductImage.objects.order_by('-is_Main' ,'id'),to_attr='prefetched_images'))
-        .annotate(comments_total=Count('comment_set' ,distinct=True),rating_avarage=Avg('comment_set__rating'),        stock_order=Case(
-            When(quantity__gt=0, then=Value(0)),
-            default=Value(1),
-            output_field=IntegerField()
-        ))
+        .annotate(comments_total=Count('comment_set' ,distinct=True),rating_avarage=Avg('comment_set__rating'))
         .order_by('-chosen','?'))
 
         return queryset
