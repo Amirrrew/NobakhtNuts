@@ -190,6 +190,10 @@
   position: relative;
 }
 
+.yalda-landing-image img {
+  width: 70%;
+}
+
 @keyframes floating-card {
   0% {top: 0;}
   50% {top: 30px;}
@@ -203,8 +207,7 @@
   }
 
   body .yalda-landing-image img {
-    max-width: 70px;
-    max-height: 70px;
+    max-width: 70%;
   }
 
   body .first {
@@ -218,6 +221,10 @@
 
   body .yalda-landing-overlay {
     opacity: 0.3;
+  }
+
+  .yalda-landing-title {
+    font-size: 50px;
   }
 }
 
