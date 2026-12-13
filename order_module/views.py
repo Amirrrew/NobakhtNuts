@@ -934,7 +934,7 @@ def request_online_payment(request):
             },
         }
 
-        req_header = {'accept': 'application/json' ,'content-type': 'application/json' ,'Referrer': 'https://nobakhtnuts.ir/'}
+        req_header = {'accept': 'application/json' ,'content-type': 'application/json' ,'Referrer': 'https://nobakhtnuts.ir/orders/request-payment/'}
         response = requests.post(settings.ZP_API_REQUEST ,data=json.dumps(req_data), headers=req_header ,timeout=30)
         response_data = response.json()
 
