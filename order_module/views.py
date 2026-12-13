@@ -910,8 +910,6 @@ class Deposit(View):
 
 
 
-
-
 CallbackURL = "https://nobakhtnuts.ir/orders/verify-payment/"
 # CallbackURL = "http://127.0.0.1:8000/orders/verify-payment/"
 @login_required
