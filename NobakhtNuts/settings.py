@@ -169,6 +169,7 @@ CKEDITOR_CONFIGS = {
 }
 
 SITE_ID= 1
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 ZP_API_REQUEST = 'https://payment.zarinpal.com/pg/v4/payment/request.json'
 ZP_API_VERIFY = 'https://payment.zarinpal.com/pg/v4/payment/verify.json'
