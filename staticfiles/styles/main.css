@@ -108,7 +108,7 @@ input[type="number"] {
     --color16: rgba(246, 241, 241, 0.89);
     --color17: rgba(198, 175, 175, 0.15);
     --color18: rgb(250, 246, 246);
-    --color19: #FCFBFB;
+    --color19: rgba(181, 157, 157, 0.04);
     --color20: rgba(90, 68, 68, 0.05);
     --header-bg: rgba(255, 255, 255, 0.78);
     --color-footer: #e8e3e3;
