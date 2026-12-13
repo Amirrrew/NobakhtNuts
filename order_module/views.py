@@ -913,6 +913,7 @@ class Deposit(View):
 
 
 CallbackURL = "https://nobakhtnuts.ir/orders/verify-payment/"
+# CallbackURL = "http://127.0.0.1:8000/orders/verify-payment/"
 @login_required
 def request_online_payment(request):
     errors = None
@@ -935,7 +936,7 @@ def request_online_payment(request):
             },
         }
 
-        req_header = {'accept': 'application/json' ,'content-type': 'application/json'}
+        req_header = {'accept': 'application/json' ,'content-type': 'application/json' ,'Referer': 'https://nobakhtnuts.ir/'}
         response = requests.post(settings.ZP_API_REQUEST ,data=json.dumps(req_data), headers=req_header ,timeout=30)
         response_data = response.json()
 
