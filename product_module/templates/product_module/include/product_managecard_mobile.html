@@ -1,122 +1,200 @@
 {% load static %}
 {% load poll_extras %}
-<div class="prd-navbarbox centerbox w-[100%] fixed bottom-1" style="z-index: 100; overflow: visible;">
-        <div id="prd-navbar" class="prd-navbar" style=" background-color: var(--color16)">
-            <div onclick="PrdNav()" class="btn-prdnavbar flex justify-between w-[100%] p-1 pb-2 pt-3 items-start">
-                <div>{{ product.title|to_fanum }}</div>
-                <button class="btn-prdnavbar rounded-lg bg-[var(--color11)] w-6 pt-1 h-6 text-xs cursor-pointer"><i id="btn-navicon" class="fa fa-angle-down"></i></button>
-            </div>
-                <div id="prd-items-mobile" class="relative">
-                    {% include 'product_module/include/product_incart.html' %}
-                </div>
-                    <div id="prd-priceandstuff" class="">
-                        {% if product.quantity < 6 and product.quantity > 0 %}
-                            {% if product.is_byWeight %}
-                                <div class="flex mt-2 gap-2 text-[var(--color5)]">
-                                    <svg class="mt-[-2px]" id="Bag" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path opacity="0.4" d="M2.95996 22.6598L3.90996 7.02979H20.59L21.54 22.6598H2.95996Z" fill="#f97e7e"></path>
-                                    <path d="M10.1497 4.90967C10.7797 4.27967 11.6597 3.90967 12.5497 3.90967H12.5697C14.3497 3.90967 15.7897 5.28967 15.9397 7.02967H17.4397C17.2897 4.45967 15.1697 2.40967 12.5697 2.40967H12.5497C11.2597 2.40967 9.99969 2.92967 9.08969 3.83967C8.23969 4.68967 7.74969 5.83967 7.67969 7.02967H9.17969C9.24969 6.23967 9.57969 5.46967 10.1497 4.90967Z" fill="#f97e7e"></path>
-                                    <path d="M9.01978 12.3999H10.5598V10.8999H9.01978V12.3999Z" fill="#f97e7e"></path>
-                                    <path d="M14.6298 12.3999H16.1698V10.8999H14.6298V12.3999Z" fill="#f97e7e"></path>
-                                    </svg>
-                                    <div id="prd-rem">{{ product.quantity|to_fanum }} کیلو در انبار باقیمانده</div>
-                                </div>
-                                {% else %}
-                                <div class="flex mt-3 gap-2 text-[var(--color5)]">
-                                    <svg class="mt-[-2px]" id="Bag" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path opacity="0.4" d="M2.95996 22.6598L3.90996 7.02979H20.59L21.54 22.6598H2.95996Z" fill="#f97e7e"></path>
-                                    <path d="M10.1497 4.90967C10.7797 4.27967 11.6597 3.90967 12.5497 3.90967H12.5697C14.3497 3.90967 15.7897 5.28967 15.9397 7.02967H17.4397C17.2897 4.45967 15.1697 2.40967 12.5697 2.40967H12.5497C11.2597 2.40967 9.99969 2.92967 9.08969 3.83967C8.23969 4.68967 7.74969 5.83967 7.67969 7.02967H9.17969C9.24969 6.23967 9.57969 5.46967 10.1497 4.90967Z" fill="#f97e7e"></path>
-                                    <path d="M9.01978 12.3999H10.5598V10.8999H9.01978V12.3999Z" fill="#f97e7e"></path>
-                                    <path d="M14.6298 12.3999H16.1698V10.8999H14.6298V12.3999Z" fill="#f97e7e"></path>
-                                    </svg>
-                                    <div id="prd-rem">{{ product.quantity|floatformat|to_fanum }} عدد در انبار باقیمانده</div>
-                                </div>
-                            {% endif %}
-                        {% endif %}
-                        <div class="transition-all flex justify-between w-[100%] pr-2 relative">
-                            {% if product.offer <= 0 %}
-                                <div class="text-3xl font-bold" id="">
-                                    {{ product.price|three_digits_currency }}
-                                </div>
+{#<div class="prd-navbarbox centerbox w-[100%] fixed bottom-1" style="z-index: 100; overflow: visible;">#}
+{#        <div id="prd-navbar" class="prd-navbar" style=" background-color: var(--color16)">#}
+{#            <div onclick="PrdNav()" class="btn-prdnavbar flex justify-between w-[100%] p-1 pb-2 pt-3 items-start">#}
+{#                <div>{{ product.title|to_fanum }}</div>#}
+{#                <button class="btn-prdnavbar rounded-lg bg-[var(--color11)] w-6 pt-1 h-6 text-xs cursor-pointer"><i id="btn-navicon" class="fa fa-angle-down"></i></button>#}
+{#            </div>#}
+{#                <div id="prd-items-mobile" class="relative">#}
+{#                    {% include 'product_module/include/product_incart_partial.html' %}#}
+{#                </div>#}
+{#                    <div id="prd-priceandstuff" class="">#}
+{#                        {% if product.quantity < 6 and product.quantity > 0 %}#}
+{#                            {% if product.is_byWeight %}#}
+{#                                <div class="flex mt-2 gap-2 text-[var(--color5)]">#}
+{#                                    <svg class="mt-[-2px]" id="Bag" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+{#                                    <path opacity="0.4" d="M2.95996 22.6598L3.90996 7.02979H20.59L21.54 22.6598H2.95996Z" fill="#f97e7e"></path>#}
+{#                                    <path d="M10.1497 4.90967C10.7797 4.27967 11.6597 3.90967 12.5497 3.90967H12.5697C14.3497 3.90967 15.7897 5.28967 15.9397 7.02967H17.4397C17.2897 4.45967 15.1697 2.40967 12.5697 2.40967H12.5497C11.2597 2.40967 9.99969 2.92967 9.08969 3.83967C8.23969 4.68967 7.74969 5.83967 7.67969 7.02967H9.17969C9.24969 6.23967 9.57969 5.46967 10.1497 4.90967Z" fill="#f97e7e"></path>#}
+{#                                    <path d="M9.01978 12.3999H10.5598V10.8999H9.01978V12.3999Z" fill="#f97e7e"></path>#}
+{#                                    <path d="M14.6298 12.3999H16.1698V10.8999H14.6298V12.3999Z" fill="#f97e7e"></path>#}
+{#                                    </svg>#}
+{#                                    <div id="prd-rem">{{ product.quantity|to_fanum }} کیلو در انبار باقیمانده</div>#}
+{#                                </div>#}
+{#                                {% else %}#}
+{#                                <div class="flex mt-3 gap-2 text-[var(--color5)]">#}
+{#                                    <svg class="mt-[-2px]" id="Bag" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+{#                                    <path opacity="0.4" d="M2.95996 22.6598L3.90996 7.02979H20.59L21.54 22.6598H2.95996Z" fill="#f97e7e"></path>#}
+{#                                    <path d="M10.1497 4.90967C10.7797 4.27967 11.6597 3.90967 12.5497 3.90967H12.5697C14.3497 3.90967 15.7897 5.28967 15.9397 7.02967H17.4397C17.2897 4.45967 15.1697 2.40967 12.5697 2.40967H12.5497C11.2597 2.40967 9.99969 2.92967 9.08969 3.83967C8.23969 4.68967 7.74969 5.83967 7.67969 7.02967H9.17969C9.24969 6.23967 9.57969 5.46967 10.1497 4.90967Z" fill="#f97e7e"></path>#}
+{#                                    <path d="M9.01978 12.3999H10.5598V10.8999H9.01978V12.3999Z" fill="#f97e7e"></path>#}
+{#                                    <path d="M14.6298 12.3999H16.1698V10.8999H14.6298V12.3999Z" fill="#f97e7e"></path>#}
+{#                                    </svg>#}
+{#                                    <div id="prd-rem">{{ product.quantity|floatformat|to_fanum }} عدد در انبار باقیمانده</div>#}
+{#                                </div>#}
+{#                            {% endif %}#}
+{#                        {% endif %}#}
+{#                        <div class="transition-all flex justify-between w-[100%] pr-2 relative">#}
+{#                            {% if product.offer <= 0 %}#}
+{#                                <div class="text-3xl font-bold" id="">#}
+{#                                    {{ product.price|three_digits_currency }}#}
+{#                                </div>#}
+{##}
+{#                                <div class="h-7 px-2 pt-0.5 mt-1 bg-[var(--color13)] text-[var(--color6)] rounded-lg" style="border: 1px solid var(--color11)">#}
+{#                                    {% if product.is_byWeight %}#}
+{#                                        کیلویی#}
+{#                                    {% else %}#}
+{#                                        عددی#}
+{#                                    {% endif %}#}
+{#                                </div>#}
+{##}
+{#                            {% else %}#}
+{#                                <div class="">#}
+{#                                    <div style="text-decoration: line-through 1px solid var(--color7)" class="text-sm">{{ product.price|three_digits_currency }}</div>#}
+{#                                    <div class="text-2xl font-bold">{{ product.final_price|three_digits_currency }}</div>#}
+{#                                </div>#}
+{#                                <div class="flex gap-2">#}
+{#                                    <div class="h-7 px-2 pt-0.5 mt-5 bg-[var(--color13)] text-[var(--color6)] rounded-lg" style="border: 1px solid var(--color11)">#}
+{#                                        {% if product.is_byWeight %}#}
+{#                                            کیلویی#}
+{#                                        {% else %}#}
+{#                                            عددی#}
+{#                                        {% endif %}#}
+{#                                    </div>#}
+{#                                    <div class="offer h-7 px-2 pt-0.5 mt-5 text-[var(--color3)] rounded-lg">#}
+{#                                        {{ product.offer|to_fanum }} %#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                            {% endif %}#}
+{#                        </div>#}
+{#                        {% if request.user.is_authenticated %}#}
+{#                                <div class="flex gap-2 w-[100%]">#}
+{#                                    {% if product.quantity > 0 %}#}
+{#                                    <button id="btn-addtocart-mobile" onclick="{% if product.is_byWeight %}PopUpWeight('none' ,'open'){% else %} AddToOrder('{{ product.id }}' ,'false') {% endif %}" type="button" class="btn-defIconFlex gap-1 mt-2 w-[100%] justify-center" style="height: 50px; padding-top: 13px;{% if product.is_byWeight %}{% endif %}">#}
+{#                                        <svg class="mt-[-3px]" id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+{#                                            <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#c5b8b4"></path>#}
+{#                                            <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#c5b8b4"></path>#}
+{#                                            <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#c5b8b4"></path>#}
+{#                                            <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#c5b8b4"></path>#}
+{#                                        </svg>#}
+{#                                        <div>#}
+{#                                            {% if product.is_byWeight %}انتخاب وزن بسته بندی{% else %} افزودن به سبد خرید {% endif %}#}
+{#                                        </div>#}
+{#                                    </button>#}
+{#                                    {% else %}#}
+{#                                    <button id="" type="button" class="btn-defIconFlex  gap-1 mt-2 w-[100%] justify-center" style="height: 50px; padding-top: 13px;">#}
+{#                                        <div>#}
+{#                                            ناموجود#}
+{#                                        </div>#}
+{#                                    </button>#}
+{#                            {% endif %}#}
+{#                                <a href="{% url 'my_basket_page' %}" class="bottom-bar-option" style="width: 20%; margin-top: -2px;">#}
+{#                                    <button style="width: 100%; height: 50px; padding-top: 13px; justify-content: center; background-color: var(--color11)" class="btn-defIconFlex2">#}
+{#                                        <svg id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+{#                                            <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#674d45"></path>#}
+{#                                            <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#674d45"></path>#}
+{#                                            <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#674d45"></path>#}
+{#                                            <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#674d45"></path>#}
+{#                                        </svg>#}
+{#                                    </button>#}
+{#                                </a>#}
+{#                            </div>#}
+{#                            {% else %}#}
+{#                            <a href="{% url 'login_page' %}?next={{ request.get_full_path|urlencode }}">#}
+{#                                <button type="button" class="btn-defIconFlex gap-1 mt-2 w-[100%] justify-center" style="height: 50px; padding-top: 13px;">#}
+{#                                    <svg id="User" width="22px" height="22px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">#}
+{#                                    <g id="Iconly/Bulk/2-User" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">#}
+{#                                        <g id="2-User" transform="translate(2.000000, 3.000000)" fill="#e5e5e5" fill-rule="nonzero">#}
+{#                                            <path d="M7.34933305,11.8577345 C3.38552687,11.8577345 -6.83897383e-14,12.4700446 -6.83897383e-14,14.9173685 C-6.83897383e-14,17.3666088 3.3640004,18 7.34933305,18 C11.3131392,18 14.6986661,17.3876899 14.6986661,14.940366 C14.6986661,12.4911257 11.3346657,11.8577345 7.34933305,11.8577345" id="Fill-1"></path>#}
+{#                                            <path d="M7.34933305,9.52482353 C10.0489483,9.52482353 12.2123586,7.40617314 12.2123586,4.76241176 C12.2123586,2.11865038 10.0489483,-9.76996262e-15 7.34933305,-9.76996262e-15 C4.65069631,-9.76996262e-15 2.48630745,2.11865038 2.48630745,4.76241176 C2.48630745,7.40617314 4.65069631,9.52482353 7.34933305,9.52482353" id="Fill-3" opacity="0.400000006"></path>#}
+{#                                            <path d="M14.1734202,4.84874844 C14.1734202,6.19506404 13.7605033,7.45130586 13.0364311,8.49482023 C12.9610885,8.60214218 13.0276248,8.74683517 13.1587406,8.76983274 C13.3407371,8.79953792 13.527626,8.81774432 13.7184289,8.82157725 C15.6166723,8.87044707 17.3201989,7.67361562 17.7908459,5.87118171 C18.4884992,3.19675692 16.4415275,0.79542817 13.833889,0.79542817 C13.5511095,0.79542817 13.2800716,0.824175122 13.0158831,0.876877868 C12.9796795,0.884543722 12.9405405,0.901791893 12.9209709,0.932455309 C12.8955306,0.971742811 12.9141216,1.02252909 12.939562,1.0560672 C13.7233212,2.13216145 14.1734202,3.44206424 14.1734202,4.84874844" id="Fill-5" opacity="0.400000006"></path>#}
+{#                                            <path d="M19.779109,12.1693515 C19.4317501,11.4439701 18.5931962,10.9466478 17.3172635,10.7022987 C16.7155008,10.5585639 15.0853598,10.3544606 13.5697005,10.3832075 C13.5471956,10.3860822 13.5344754,10.4014139 13.5325184,10.4109962 C13.529583,10.4263279 13.5364323,10.4493255 13.5657866,10.4656155 C14.2663754,10.8048295 16.9738184,12.2805064 16.6333088,15.3928431 C16.6186317,15.528912 16.7291994,15.6438998 16.8671645,15.6247352 C17.5335067,15.5317867 19.2477966,15.1705333 19.779109,14.0474857 C20.0736303,13.453382 20.0736303,12.7634552 19.779109,12.1693515" id="Fill-7"></path>#}
+{#                                        </g>#}
+{#                                    </g>#}
+{#                                    </svg>#}
+{#                                    <div>#}
+{#                                        ورود به حساب برای خرید#}
+{#                                    </div>#}
+{#                                </button>#}
+{#                            </a>#}
+{#                        {% endif %}#}
+{#                    </div>#}
+{#        </div>#}
+{#    </div>#}
 
-                                <div class="h-7 px-2 pt-0.5 mt-1 bg-[var(--color13)] text-[var(--color6)] rounded-lg" style="border: 1px solid var(--color11)">
-                                    {% if product.is_byWeight %}
-                                        کیلویی
-                                    {% else %}
-                                        عددی
-                                    {% endif %}
-                                </div>
-
-                            {% else %}
-                                <div class="">
-                                    <div style="text-decoration: line-through 1px solid var(--color7)" class="text-sm">{{ product.price|three_digits_currency }}</div>
-                                    <div class="text-2xl font-bold">{{ product.final_price|three_digits_currency }}</div>
-                                </div>
-                                <div class="flex gap-2">
-                                    <div class="h-7 px-2 pt-0.5 mt-5 bg-[var(--color13)] text-[var(--color6)] rounded-lg" style="border: 1px solid var(--color11)">
-                                        {% if product.is_byWeight %}
-                                            کیلویی
-                                        {% else %}
-                                            عددی
-                                        {% endif %}
-                                    </div>
-                                    <div class="offer h-7 px-2 pt-0.5 mt-5 text-[var(--color3)] rounded-lg">
-                                        {{ product.offer|to_fanum }} %
-                                    </div>
-                                </div>
-                            {% endif %}
+<div class="prd-navbarbox centerbox fixed bottom-1 w-[100%]" style="z-index: 100">
+    <div class="prd-navbar" id="prd-navbar">
+            {% include 'product_module/include/product_incart.html' %}
+        <div class="flex gap-1 w-[100%] mt-1.5">
+            <div class="basket-navbar-blob w-[100%]" style="height: 60px">
+                <div class="transition-all flex justify-center items-center h-[100%] w-[100%] pr-2 relative">
+                    {% if product.offer <= 0 %}
+                        <div class="flex gap-1 mt-1 items-center">
+                            <p class="text-2xl font-bold">{{ product.price|three_digits_currency_no_extension }}</p>
+                            <p class="text-sm">تومان</p>
                         </div>
-                        {% if request.user.is_authenticated %}
-                                <div class="flex gap-2 w-[100%]">
-                                    {% if product.quantity > 0 %}
-                                    <button id="btn-addtocart-mobile" onclick="{% if product.is_byWeight %}PopUpWeight('none' ,'open'){% else %} AddToOrder('{{ product.id }}' ,'false') {% endif %}" type="button" class="btn-defIconFlex gap-1 mt-2 w-[100%] justify-center" style="height: 50px; padding-top: 13px;{% if product.is_byWeight %}{% endif %}">
-                                        <svg class="mt-[-3px]" id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#c5b8b4"></path>
-                                            <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#c5b8b4"></path>
-                                            <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#c5b8b4"></path>
-                                            <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#c5b8b4"></path>
-                                        </svg>
-                                        <div>
-                                            {% if product.is_byWeight %}انتخاب وزن بسته بندی{% else %} افزودن به سبد خرید {% endif %}
-                                        </div>
-                                    </button>
-                                    {% else %}
-                                    <button id="" type="button" class="btn-defIconFlex  gap-1 mt-2 w-[100%] justify-center" style="height: 50px; padding-top: 13px;">
-                                        <div>
-                                            ناموجود
-                                        </div>
-                                    </button>
-                            {% endif %}
-                                <a href="{% url 'my_basket_page' %}" class="bottom-bar-option" style="width: 20%; margin-top: -2px;">
-                                    <button style="width: 100%; height: 50px; padding-top: 13px; justify-content: center; background-color: var(--color11)" class="btn-defIconFlex2">
-                                        <svg id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#674d45"></path>
-                                            <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#674d45"></path>
-                                            <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#674d45"></path>
-                                            <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#674d45"></path>
-                                        </svg>
-                                    </button>
-                                </a>
-                            </div>
-                            {% else %}
-                            <a href="{% url 'login_page' %}?next={{ request.get_full_path|urlencode }}">
-                                <button type="button" class="btn-defIconFlex gap-1 mt-2 w-[100%] justify-center" style="height: 50px; padding-top: 13px;">
-                                    <svg id="User" width="22px" height="22px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                    <g id="Iconly/Bulk/2-User" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
-                                        <g id="2-User" transform="translate(2.000000, 3.000000)" fill="#e5e5e5" fill-rule="nonzero">
-                                            <path d="M7.34933305,11.8577345 C3.38552687,11.8577345 -6.83897383e-14,12.4700446 -6.83897383e-14,14.9173685 C-6.83897383e-14,17.3666088 3.3640004,18 7.34933305,18 C11.3131392,18 14.6986661,17.3876899 14.6986661,14.940366 C14.6986661,12.4911257 11.3346657,11.8577345 7.34933305,11.8577345" id="Fill-1"></path>
-                                            <path d="M7.34933305,9.52482353 C10.0489483,9.52482353 12.2123586,7.40617314 12.2123586,4.76241176 C12.2123586,2.11865038 10.0489483,-9.76996262e-15 7.34933305,-9.76996262e-15 C4.65069631,-9.76996262e-15 2.48630745,2.11865038 2.48630745,4.76241176 C2.48630745,7.40617314 4.65069631,9.52482353 7.34933305,9.52482353" id="Fill-3" opacity="0.400000006"></path>
-                                            <path d="M14.1734202,4.84874844 C14.1734202,6.19506404 13.7605033,7.45130586 13.0364311,8.49482023 C12.9610885,8.60214218 13.0276248,8.74683517 13.1587406,8.76983274 C13.3407371,8.79953792 13.527626,8.81774432 13.7184289,8.82157725 C15.6166723,8.87044707 17.3201989,7.67361562 17.7908459,5.87118171 C18.4884992,3.19675692 16.4415275,0.79542817 13.833889,0.79542817 C13.5511095,0.79542817 13.2800716,0.824175122 13.0158831,0.876877868 C12.9796795,0.884543722 12.9405405,0.901791893 12.9209709,0.932455309 C12.8955306,0.971742811 12.9141216,1.02252909 12.939562,1.0560672 C13.7233212,2.13216145 14.1734202,3.44206424 14.1734202,4.84874844" id="Fill-5" opacity="0.400000006"></path>
-                                            <path d="M19.779109,12.1693515 C19.4317501,11.4439701 18.5931962,10.9466478 17.3172635,10.7022987 C16.7155008,10.5585639 15.0853598,10.3544606 13.5697005,10.3832075 C13.5471956,10.3860822 13.5344754,10.4014139 13.5325184,10.4109962 C13.529583,10.4263279 13.5364323,10.4493255 13.5657866,10.4656155 C14.2663754,10.8048295 16.9738184,12.2805064 16.6333088,15.3928431 C16.6186317,15.528912 16.7291994,15.6438998 16.8671645,15.6247352 C17.5335067,15.5317867 19.2477966,15.1705333 19.779109,14.0474857 C20.0736303,13.453382 20.0736303,12.7634552 19.779109,12.1693515" id="Fill-7"></path>
+                    {% else %}
+                        <div class="mt-0.5">
+                            <div class="flex text-xs gap-1 items-start mr-2">
+                                <div class="pl-2 p-0.5 flex items-center rounded-3xl mt-[-2px]" style="background-color: var(--del-bg2)">
+                                    <svg id="Discount" width="15px" height="15px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <g id="Iconly/Bulk/Discount" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
+                                            <path d="M11.9991,21.9982 C11.2301,21.9982 10.4621,21.7062 9.8751,21.1232 L9.1451,20.3932 C8.8621,20.1112 8.4831,19.9552 8.0811,19.9542 L7.0541,19.9542 C5.3941,19.9542 4.0431,18.6032 4.0431,16.9432 L4.0431,15.9152 C4.0421,15.5142 3.8861,15.1352 3.6031,14.8502 L2.8851,14.1332 C1.7091,12.9642 1.7041,11.0532 2.8741,9.8762 L3.6041,9.1452 C3.8861,8.8622 4.0421,8.4832 4.0431,8.0812 L4.0431,7.0552 C4.0431,5.3942 5.3941,4.0432 7.0541,4.0432 L8.0821,4.0432 C8.4831,4.0432 8.8611,3.8872 9.1461,3.6022 L9.8651,2.8852 C11.0341,1.7092 12.9441,1.7032 14.1221,2.8742 L14.8521,3.6042 C15.1361,3.8872 15.5141,4.0432 15.9151,4.0432 L16.9431,4.0432 C18.6031,4.0432 19.9541,5.3942 19.9541,7.0552 L19.9541,8.0822 C19.9551,8.4832 20.1111,8.8622 20.3941,9.1472 L21.1121,9.8652 C21.6811,10.4312 21.9961,11.1852 21.9991097,11.9902 C22.0011,12.7902 21.6931,13.5432 21.1321,14.1122 C21.1221,14.1222 21.1131,14.1332 21.1031,14.1422 L20.3931,14.8522 C20.1111,15.1352 19.9551,15.5142 19.9541,15.9162 L19.9541,16.9432 C19.9541,18.6032 18.6031,19.9542 16.9431,19.9542 L15.9151,19.9542 C15.5141,19.9552 15.1351,20.1112 14.8511,20.3942 L14.1321,21.1122 C13.5461,21.7022 12.7721,21.9982 11.9991,21.9982" id="Fill-1" fill="#731919" fill-rule="nonzero" opacity="0.400000006"></path>
+                                            <path d="M13.9418,13.9579 C14.1978,13.7019 14.5818,13.6279 14.9058,13.7639 C15.0008,13.7959 15.1068,13.8639 15.1948,13.9509 C15.3548,14.1109 15.4418,14.3299 15.4418,14.5699 C15.4418,14.8089 15.3548,15.0289 15.1958,15.1879 C15.0168,15.3549 14.7988,15.4449 14.5768,15.4449 C14.3428,15.4449 14.1328,15.3599 13.9518,15.1919 C13.8728,15.1129 13.8128,15.0219 13.7628,14.9099 C13.7088,14.7879 13.7018,14.6579 13.7018,14.5699 C13.7018,14.4819 13.7088,14.3509 13.7628,14.2289 C13.8138,14.1159 13.8888,14.0199 13.9418,13.9579 Z M13.9535,8.8098 C14.2945,8.4698 14.8495,8.4698 15.1905,8.8098 C15.5315,9.1518 15.5315,9.7058 15.1905,10.0478 L15.1905,10.0478 L10.0505,15.1878 C9.8855,15.3528 9.6665,15.4438 9.4325,15.4438 C9.1985,15.4438 8.9795,15.3528 8.8135,15.1878 C8.4725,14.8458 8.4725,14.2908 8.8135,13.9498 L8.8135,13.9498 Z M9.1068,8.6209 C9.4088,8.4829 9.8098,8.5639 10.0478,8.8139 C10.1328,8.8989 10.1978,8.9919 10.2408,9.0889 C10.2878,9.1929 10.3118,9.3109 10.3118,9.4299 C10.3118,9.6679 10.2168,9.8889 10.0428,10.0509 C9.8778,10.2159 9.6638,10.3049 9.4268,10.3049 C9.2048,10.3049 8.9868,10.2139 8.8118,10.0499 C8.6458,9.8849 8.5518,9.6589 8.5518,9.4299 C8.5518,9.2119 8.6438,8.9879 8.8058,8.8149 C8.8948,8.7249 9.0008,8.6569 9.1068,8.6209 Z" id="Combined-Shape" fill="#731919" fill-rule="nonzero"></path>
                                         </g>
-                                    </g>
                                     </svg>
-                                    <div>
-                                        ورود به حساب برای خرید
-                                    </div>
-                                </button>
-                            </a>
-                        {% endif %}
-                    </div>
+                                    <p class="mt-[1px]">{{ product.offer|to_fanum }}%</p>
+                                </div>
+                                <div style="text-decoration: line-through 1px solid var(--color7)" class="text-sm">{{ product.price|three_digits_currency_no_extension }}</div>
+                            </div>
+                            <div class="flex gap-1 items-center">
+                                <p class="text-xl font-bold">{{ product.final_price|three_digits_currency_no_extension }}</p>
+                                <p class="text-sm">تومان</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="basket-navbar-blob text-nowrap gap-1" style="width: 70%; height: 60px; display: flex">
+                {% if request.user.is_authenticated %}
+                    {% if product.quantity > 0 %}
+                        <button id="btn-addtocart-mobile" onclick="{% if product.is_byWeight %}PopUpWeight('none' ,'open'){% else %} AddToOrder('{{ product.id }}' ,'false') {% endif %}" type="button" class="btn-defIconFlex gap-1 w-[100%] justify-center" style="height: 100%; align-items: center; border-radius: 30px">
+                            <svg class="mt-[-3px]" id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#c5b8b4"></path>
+                                <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#c5b8b4"></path>
+                                <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#c5b8b4"></path>
+                                <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#c5b8b4"></path>
+                            </svg>
+                            <p>
+                                {% if product.is_byWeight %}انتخاب وزن{% else %} افزودن {% endif %}
+                            </p>
+                        </button>
+                    {% else %}
+                        <button id="" type="button" class="btn-defIconFlex disabled gap-1 w-[100%] justify-center" style="height: 100%; align-items: center; border-radius: 30px">
+                            <p>
+                                ناموجود
+                            </p>
+                        </button>
+                    {% endif %}
+                {% else %}
+                    <a class="h-[100%] w-[100%]" href="{% url 'login_page' %}?next={{ request.get_full_path|urlencode }}">
+                        <button type="button" class="btn-defIconFlex gap-1 w-[100%] justify-center" style="height: 100%; align-items: center; border-radius: 30px">
+                            <svg id="User" width="22px" height="22px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g id="Iconly/Bulk/2-User" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
+                                    <g id="2-User" transform="translate(2.000000, 3.000000)" fill="#e5e5e5" fill-rule="nonzero">
+                                        <path d="M7.34933305,11.8577345 C3.38552687,11.8577345 -6.83897383e-14,12.4700446 -6.83897383e-14,14.9173685 C-6.83897383e-14,17.3666088 3.3640004,18 7.34933305,18 C11.3131392,18 14.6986661,17.3876899 14.6986661,14.940366 C14.6986661,12.4911257 11.3346657,11.8577345 7.34933305,11.8577345" id="Fill-1"></path>
+                                        <path d="M7.34933305,9.52482353 C10.0489483,9.52482353 12.2123586,7.40617314 12.2123586,4.76241176 C12.2123586,2.11865038 10.0489483,-9.76996262e-15 7.34933305,-9.76996262e-15 C4.65069631,-9.76996262e-15 2.48630745,2.11865038 2.48630745,4.76241176 C2.48630745,7.40617314 4.65069631,9.52482353 7.34933305,9.52482353" id="Fill-3" opacity="0.400000006"></path>
+                                        <path d="M14.1734202,4.84874844 C14.1734202,6.19506404 13.7605033,7.45130586 13.0364311,8.49482023 C12.9610885,8.60214218 13.0276248,8.74683517 13.1587406,8.76983274 C13.3407371,8.79953792 13.527626,8.81774432 13.7184289,8.82157725 C15.6166723,8.87044707 17.3201989,7.67361562 17.7908459,5.87118171 C18.4884992,3.19675692 16.4415275,0.79542817 13.833889,0.79542817 C13.5511095,0.79542817 13.2800716,0.824175122 13.0158831,0.876877868 C12.9796795,0.884543722 12.9405405,0.901791893 12.9209709,0.932455309 C12.8955306,0.971742811 12.9141216,1.02252909 12.939562,1.0560672 C13.7233212,2.13216145 14.1734202,3.44206424 14.1734202,4.84874844" id="Fill-5" opacity="0.400000006"></path>
+                                        <path d="M19.779109,12.1693515 C19.4317501,11.4439701 18.5931962,10.9466478 17.3172635,10.7022987 C16.7155008,10.5585639 15.0853598,10.3544606 13.5697005,10.3832075 C13.5471956,10.3860822 13.5344754,10.4014139 13.5325184,10.4109962 C13.529583,10.4263279 13.5364323,10.4493255 13.5657866,10.4656155 C14.2663754,10.8048295 16.9738184,12.2805064 16.6333088,15.3928431 C16.6186317,15.528912 16.7291994,15.6438998 16.8671645,15.6247352 C17.5335067,15.5317867 19.2477966,15.1705333 19.779109,14.0474857 C20.0736303,13.453382 20.0736303,12.7634552 19.779109,12.1693515" id="Fill-7"></path>
+                                    </g>
+                                </g>
+                            </svg>
+                            <div>
+                                ورود برای خرید
+                            </div>
+                        </button>
+                    </a>
+                {% endif %}
+            </div>
         </div>
     </div>
+</div>

@@ -115,22 +115,23 @@ def add_to_order(request: HttpRequest):
 
     prefetch_related_objects([current_order], 'orderdetails_set')
 
+    basket_product_ids = dict(
+        current_order.orderdetails_set
+        .values('product_id')
+        .annotate(total_count=Sum('count'))
+        .values_list('product_id', 'total_count')
+    )
 
     if not grid:
         html = render_to_string(
-            'product_module/include/product_incart.html',
+            'product_module/include/product_incart_partial.html',
             {'orders': current_order.orderdetails_set.filter(product=product),
              'product': product,
+             'basket_product_ids': basket_product_ids,
              },
             request=request
         )
     else:
-        basket_product_ids = dict(
-            current_order.orderdetails_set
-            .values('product_id')
-            .annotate(total_count=Sum('count'))
-            .values_list('product_id', 'total_count')
-        )
         product_card = (Product.objects
         .select_related('category','category__main_category' ,'brand')
         .prefetch_related('packs' ,Prefetch('product_image' ,queryset=ProductImage.objects.order_by('-is_Main' ,'id'),to_attr='prefetched_images'))
@@ -269,7 +270,7 @@ def change_order_count(request: HttpRequest):
     prefetch_related_objects([current_order] ,'orderdetails_set')
     if page == 'product':
         html = render_to_string(
-            'product_module/include/product_incart.html',
+            'product_module/include/product_incart_partial.html',
             {
                 'orders': current_order.orderdetails_set.filter(product=product),
                 'product': product,

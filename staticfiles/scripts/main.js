@@ -551,6 +551,39 @@ function getSelectedPack() {
         || document.querySelector('input[name="pack"]:checked');
 }
 
+var prd_open_state = true
+function Product_incart(force) {
+    let btn = document.querySelectorAll('.incart-angle')
+    if (force) {
+        document.querySelectorAll('.prd-item').forEach((item) => {
+            item.classList.remove('prd-item--closed')
+        })
+        btn.forEach((item) => {
+            item.innerHTML = '<i class="fa fa-angle-down mt-1 text-xs" ></i>'
+        })
+        prd_open_state = true
+    } else {
+        if (prd_open_state) {
+            document.querySelectorAll('.prd-item').forEach((item) => {
+                item.classList.add('prd-item--closed')
+            })
+            btn.forEach((item) => {
+                item.innerHTML = '<i class="fa fa-angle-up mt-1 text-xs" ></i>'
+            })
+            prd_open_state = false
+        } else {
+            document.querySelectorAll('.prd-item').forEach((item) => {
+                item.classList.remove('prd-item--closed')
+            })
+            btn.forEach((item) => {
+                item.innerHTML = '<i class="fa fa-angle-down mt-1 text-xs" ></i>'
+            })
+            prd_open_state = true
+        }
+    }
+}
+
+
 // افزودن به سبد خرید
 let AddToOrder = (productId ,isWeight ,pack_id) => {
     let pack = getSelectedPack()
@@ -581,9 +614,7 @@ let AddToOrder = (productId ,isWeight ,pack_id) => {
             if (data.html) {
                 document.querySelectorAll('.cart-items').forEach(item => {
                     item.innerHTML = data.html;
-                });
-                PrdNav(true)
-            }
+                });}
         }).catch(err => {
             Message('افزودن به سبد خرید با خطا مواجه شد' ,true)
     }).finally(()=> {
@@ -591,6 +622,7 @@ let AddToOrder = (productId ,isWeight ,pack_id) => {
             if (pack_id) {
                 PopUpWeight('none' ,'close')
             }
+            Product_incart(true)
             document.getElementById('loader').style = 'display: none;'
             btnAddtocart.style = 'pointer-events: all; background-color: var(--color6); height: 50px; padding-top: 13px;'
         })

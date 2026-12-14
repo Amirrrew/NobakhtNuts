@@ -583,7 +583,37 @@ input[type="number"] {
         height: 350px;
     }
 
+    body .cart-items-box {
+        background-color: var(--color12);
+        padding: 10px 10px;
+        padding-bottom: 2px;
+        border-radius: 30px;
+        border: 2px solid var(--color20);
+        backdrop-filter: blur(30px);
+        align-items: center;
+        transition: 200ms;
+        overflow: hidden;
+    }
 
+    .cart-items-box .prd-item {
+        border-radius: 20px;
+        border: 2px solid var(--color20);
+        background-color: var(--color12);
+    }
+
+    body .product-details {
+        width: 95%;
+    }
+
+    body .product-details-rest {
+        width: 95%;
+    }
+
+}
+
+.cart-items-box .prd-item {
+    background-color: var(--color19);
+    transition: 200ms;
 }
 
 @media screen and (max-width: 890px) {
@@ -649,7 +679,7 @@ input[type="number"] {
         margin-top: 80px;
     }
     body .product-detail-details {
-        margin-top: -10px;
+        margin-top: -15px;
     }
     body .product-detail-navbox {
         display: none;
@@ -857,7 +887,6 @@ input[type="number"] {
     body .photo-galbox {
         width: 100%;
         height: 200px;
-        margin-top: 100px;
     }
 
     body .btn-gallery {
@@ -3452,33 +3481,32 @@ footer {
 }
 
 .prd-navbar {
-    width: 97%;
+    width: 100%;
     height: auto;
-    border-radius: 20px;
-    background-color: var(--color12);
-    backdrop-filter: blur(10px);
-    position: relative;
-    border: 2px solid var(--color20);
     padding: 0px 10px;
-    padding-bottom: 10px;
+    padding-bottom: 0px;
     display: none;
-    justify-content: space-between;
     z-index: 100;
     transition: 300ms;
     overflow: hidden;
 }
 
 .pg-mainphotocard {
-    width: 550px;
-    height: 550px;
+    width: 100%;
+    height: 100%;
     border-radius: 15px;
     overflow: hidden;
     background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .pg-mainphotocard img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+
 }
 
 .btn-closegallery ,.btn-gallery {
@@ -4553,4 +4581,13 @@ body .swiper-pagination-bullet-active {
     background-color: var(--color19);
     border: 2px solid var(--color20);
     border-radius: 20px;
+}
+
+
+
+.prd-item--closed {
+    transform: scale(90%);
+    position: absolute;
+    filter: blur(10px);
+    bottom: -5000px;
 }
