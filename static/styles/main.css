@@ -4454,7 +4454,6 @@ body .swiper-pagination-bullet-active {
 
 .basket-item {
     width: 100%;
-    display: flex;
     padding: 10px;
     gap: 20px;
     border-bottom: 2px dotted var(--color11);

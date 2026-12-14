@@ -2,36 +2,52 @@
 {% load poll_extras %}
 <div class=" centerbox w-[98%] fixed bottom-18" style="z-index: 80">
     <div id="basket-navbar" class="basket-navbar gap-1 w-[97%] hidden">
-        <div class="basket-navbar-blob w-[100%] flex" style="height: 60px">
-            <p class="rounded-full text-center text-xl font-semibold pt-1 centerbox items-center" style="min-height: 47px; min-width: 47px; background-color: var(--color20)">
-                {{ total_items|to_fanum }}
-            </p>
-            {% if not total_discount %}
-                <div class="text-xl relative flex gap-1 mt-1 px-2 w-[100%]" style="animation: load 300ms; align-items: end"><p class="font-bold">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm" style="margin-bottom: 5px">تومان</p></div>
-            {% else %}
-                <div class="">
-                    <p class="line-through text-sm mr-4 text-[var(--color7)]">{{ total_amount_without_discount|three_digits_currency_no_extension }}</p>
-                    <div class="text-xl relative flex gap-1 px-2 mt-[-4px]" style="animation: load 300ms; align-items: end"><p class="font-bold">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm" style="margin-bottom: 5px">تومان</p></div>
+        <div class="w-[100%]">
+            {% if not orders.orderdetails_set.all or insufficient_items %}
+                <div class="basket-navbar-blob flex justify-start gap-3" style="max-height: none">
+                    <div class="bg-[var(--color11)] rounded-full centerbox items-center" style="min-width: 50px; height: 50px; background-color: var(--color20)">
+                        <svg id="Danger" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M19.3101 10.6927L19.0981 10.3187C16.1121 5.00867 14.2561 3.03467 12.2501 3.03467C10.2441 3.03467 8.38808 5.00867 5.40208 10.3187L5.19108 10.6927C4.11808 12.5747 1.88808 16.4897 2.30208 18.8257C2.79008 21.5887 5.63508 22.0347 12.2501 22.0347C18.8661 22.0347 21.7111 21.5887 22.1981 18.8257C22.6121 16.4897 20.3821 12.5747 19.3101 10.6927Z" fill="#674d45"></path>
+                        <path d="M11.5005 16.4297C11.5005 16.8437 11.8405 17.1797 12.2545 17.1797C12.6685 17.1797 13.0045 16.8437 13.0045 16.4297C13.0045 16.0157 12.6685 15.6797 12.2545 15.6797H12.2455C11.8315 15.6797 11.5005 16.0157 11.5005 16.4297Z" fill="#674d45"></path>
+                        <path d="M12.2495 8.28467C11.8355 8.28467 11.4995 8.62067 11.4995 9.03467V12.9297C11.4995 13.3437 11.8355 13.6797 12.2495 13.6797C12.6635 13.6797 12.9995 13.3437 12.9995 12.9297V9.03467C12.9995 8.62067 12.6635 8.28467 12.2495 8.28467Z" fill="#674d45"></path>
+                        </svg>
+                    </div>
+                    <p class="text-sm pl-3">موجودی یکی از اقلام سبد خرید تغییر کرده. برای ادامه آنرا از سبد خرید حذف یا مثدار آنرا اصلاح کنید</p>
                 </div>
             {% endif %}
-        </div>
-        <div class="basket-navbar-blob flex" style="height: 60px; width: 60%">
-            <button onclick="OpenDialog('آیا از حذف کردن سبد خرید خود مطمئن هستید؟' ,'/orders/delete-basket/')" type="submit" style="width: 60px; height: 47px; align-items: center; justify-content: start; border-radius: 0; border-top-right-radius: 50%; border-bottom-right-radius: 50%; background-color: var(--color20);" class="btn-defIconFlex2">
-                <svg class="relative" style="right: -2px" id="Delete" width="20px" height="20px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                    <g id="Iconly/Bulk/Delete" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
-                        <g id="Delete" transform="translate(3.000000, 2.000000)" fill="#674d45" fill-rule="nonzero">
-                            <path d="M16.6432894,7.4884379 C16.6432894,7.55643552 16.1103307,14.2971996 15.8059218,17.1341003 C15.6153015,18.8750394 14.492976,19.9310024 12.8094878,19.9610014 C11.5159931,19.9900003 10.2497298,20 9.00389021,20 C7.68121893,20 6.38772423,19.9900003 5.13215907,19.9610014 C3.50507888,19.9220027 2.38178085,18.8450404 2.2008861,17.1341003 C1.88772423,14.2871999 1.36449103,7.55643552 1.35476551,7.4884379 C1.34503998,7.28344508 1.41117355,7.0884519 1.54538578,6.93045743 C1.67765291,6.78446254 1.86827318,6.69646562 2.06861898,6.69646562 L15.9391614,6.69646562 C16.1385347,6.69646562 16.3194294,6.78446254 16.4623946,6.93045743 C16.5956343,7.0884519 16.6627404,7.28344508 16.6432894,7.4884379" id="Fill-1" opacity="0.400000006"></path>
-                            <path d="M18,3.97686081 C18,3.56587519 17.67614,3.24388646 17.2871191,3.24388646 L14.371407,3.24388646 C13.77815,3.24388646 13.2626972,2.82190123 13.1304301,2.22692206 L12.9670413,1.49794757 C12.7384915,0.616978406 11.9497515,-1.50990331e-14 11.0647288,-1.50990331e-14 L6.93624379,-1.50990331e-14 C6.04149557,-1.50990331e-14 5.26053598,0.616978406 5.0232332,1.54594589 L4.87054247,2.22792202 C4.73730279,2.82190123 4.22185001,3.24388646 3.62956559,3.24388646 L0.713853469,3.24388646 C0.323859952,3.24388646 0,3.56587519 0,3.97686081 L0,4.35684751 C0,4.75783348 0.323859952,5.08982186 0.713853469,5.08982186 L17.2871191,5.08982186 C17.67614,5.08982186 18,4.75783348 18,4.35684751 L18,3.97686081 Z" id="Fill-4"></path>
-                        </g>
-                    </g>
-                </svg>
-            </button>
-            <a style="width: 100%; margin-right: -15px" href="{% url 'checkout_page' %}" {% if not orders.orderdetails_set.all or insufficient_items %}disabled class="disabled"{% endif %}>
-                <button type="submit" style="width: 100%; height: 47px; align-items: center; justify-content: center; border-radius: 30px" class="btn-defIconFlex gap-1 mx-0.5">
-                    <div>ادامه</div>
-                    <i class="fa fa-angle-left text-xs mt-[-2px]"></i>
-                </button>
-            </a>
+            <div class="flex gap-1 mt-1">
+                <div class="basket-navbar-blob w-[100%] flex" style="height: 60px">
+                    <p class="rounded-full text-center text-xl font-semibold pt-1 centerbox items-center" style="min-height: 47px; min-width: 47px; background-color: var(--color20)">
+                        {{ total_items|to_fanum }}
+                    </p>
+                    {% if not total_discount %}
+                        <div class="text-xl relative flex gap-1 mt-1 px-2 w-[100%]" style="animation: load 300ms; align-items: end"><p class="font-bold">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm" style="margin-bottom: 5px">تومان</p></div>
+                    {% else %}
+                        <div class="">
+                            <p class="line-through text-sm mr-4 text-[var(--color7)]">{{ total_amount_without_discount|three_digits_currency_no_extension }}</p>
+                            <div class="text-xl relative flex gap-1 px-2 mt-[-4px]" style="animation: load 300ms; align-items: end"><p class="font-bold">{{ total_amount|three_digits_currency_no_extension }}</p><p class="text-sm" style="margin-bottom: 5px">تومان</p></div>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="basket-navbar-blob flex" style="height: 60px;{% if not orders.orderdetails_set.all or insufficient_items %} width: 70px; {% else %} width: 60%;{% endif %}">
+                    <button onclick="OpenDialog('آیا از حذف کردن سبد خرید خود مطمئن هستید؟' ,'/orders/delete-basket/')" type="submit" {% if not orders.orderdetails_set.all or insufficient_items %}style="width: 60px; height: 47px; align-items: center; justify-content: center; border-radius: 50%; background-color: var(--color20);" {% else %}style="width: 60px; height: 47px; align-items: center; justify-content: start; border-radius: 0; border-top-right-radius: 50%; border-bottom-right-radius: 50%; background-color: var(--color20);"{% endif %} class="btn-defIconFlex2">
+                        <svg class="relative" {% if not orders.orderdetails_set.all or insufficient_items %}{% else %}style="right: -2px"{% endif %} id="Delete" width="20px" height="20px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                            <g id="Iconly/Bulk/Delete" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
+                                <g id="Delete" transform="translate(3.000000, 2.000000)" fill="#674d45" fill-rule="nonzero">
+                                    <path d="M16.6432894,7.4884379 C16.6432894,7.55643552 16.1103307,14.2971996 15.8059218,17.1341003 C15.6153015,18.8750394 14.492976,19.9310024 12.8094878,19.9610014 C11.5159931,19.9900003 10.2497298,20 9.00389021,20 C7.68121893,20 6.38772423,19.9900003 5.13215907,19.9610014 C3.50507888,19.9220027 2.38178085,18.8450404 2.2008861,17.1341003 C1.88772423,14.2871999 1.36449103,7.55643552 1.35476551,7.4884379 C1.34503998,7.28344508 1.41117355,7.0884519 1.54538578,6.93045743 C1.67765291,6.78446254 1.86827318,6.69646562 2.06861898,6.69646562 L15.9391614,6.69646562 C16.1385347,6.69646562 16.3194294,6.78446254 16.4623946,6.93045743 C16.5956343,7.0884519 16.6627404,7.28344508 16.6432894,7.4884379" id="Fill-1" opacity="0.400000006"></path>
+                                    <path d="M18,3.97686081 C18,3.56587519 17.67614,3.24388646 17.2871191,3.24388646 L14.371407,3.24388646 C13.77815,3.24388646 13.2626972,2.82190123 13.1304301,2.22692206 L12.9670413,1.49794757 C12.7384915,0.616978406 11.9497515,-1.50990331e-14 11.0647288,-1.50990331e-14 L6.93624379,-1.50990331e-14 C6.04149557,-1.50990331e-14 5.26053598,0.616978406 5.0232332,1.54594589 L4.87054247,2.22792202 C4.73730279,2.82190123 4.22185001,3.24388646 3.62956559,3.24388646 L0.713853469,3.24388646 C0.323859952,3.24388646 0,3.56587519 0,3.97686081 L0,4.35684751 C0,4.75783348 0.323859952,5.08982186 0.713853469,5.08982186 L17.2871191,5.08982186 C17.67614,5.08982186 18,4.75783348 18,4.35684751 L18,3.97686081 Z" id="Fill-4"></path>
+                                </g>
+                            </g>
+                        </svg>
+                    </button>
+                    <a href="{% url 'checkout_page' %}" {% if not orders.orderdetails_set.all or insufficient_items %}disabled style="display: none"{% else %}style="width: 100%; margin-right: -15px"{% endif %}>
+                        <button type="submit" style="width: 100%; height: 47px; align-items: center; justify-content: center; border-radius: 30px" class="btn-defIconFlex gap-1 mx-0.5">
+                            <div>ادامه</div>
+                            <i class="fa fa-angle-left text-xs mt-[-2px]"></i>
+                        </button>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 {#        <div id="basket-navbar" class="prd-navbar">#}
