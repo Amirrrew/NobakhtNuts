@@ -1,6 +1,6 @@
 let $ = document
 // تعریف متغیر های حیاتی
-let headerbox = $.getElementById('header-box')
+let headerbox = $.getElementById('header-innerbox')
 let parentHeader = $.getElementById('header')
 let btn_opensearch = document.getElementById('btn-opensearch')
 let headerLogobox = $.getElementById('header-logo')
@@ -100,24 +100,33 @@ let panel = document.getElementById("submenu-panel");
 let ShowSubmenu = (id) =>{
     document.querySelectorAll('.submenu-panel').forEach(item => {
         item.style.display = 'none'
+        document.getElementById('sub-titlebar').innerHTML = document.getElementById(`cat-title-${id}`).innerHTML
     })
     document.getElementById(`submenu-${id}`).style.display = 'grid'
 }
+
 let overlay = document.getElementById('overlay')
+let category_overlay = document.getElementById('cat-overlay')
 let category_menu = document.getElementById('category-menu')
 let CategoryMenu = (action) => {
     if (action === true) {
-        category_menu.classList.replace('hidden', 'flex')
+        category_overlay.style = 'display: block'
+        category_menu.classList.remove('category--closed')
+        headerbox.style = 'height: 543px; box-shadow: 2px 0 20px rgba(0, 0, 0, 0.07); backdrop-filter: blur(100px);'
         document.getElementById('category-arrow').classList.add('transform-[rotate(180deg)]')
-        category_menu.addEventListener('mouseleave', () => {
-            category_menu.classList.replace('flex', 'hidden')
+        headerbox.addEventListener('mouseleave', () => {
+            category_overlay.style = 'display: none'
+            category_menu.classList.add('category--closed')
             document.getElementById('category-arrow').classList.replace('transform-[rotate(180deg)]', 'transform-[none]')
-            category_menu.removeEventListener('mouseleave', () => {})
+            headerbox.style = 'height: 60px; box-shadow: none; backdrop-filter: blur(10px);'
+            headerbox.removeEventListener('mouseleave', () => {})
         })
-    }else {
-        category_menu.classList.replace('flex', 'hidden')
+    } else {
+        category_overlay.style = 'display: none'
+        headerbox.style = 'height: 60px; box-shadow: none; backdrop-filter: blur(10px);'
+        category_menu.classList.add('category--closed')
         document.getElementById('category-arrow').classList.replace('transform-[rotate(180deg)]', 'transform-[none]')
-        category_menu.removeEventListener('mouseleave', () => {})
+        headerbox.removeEventListener('mouseleave', () => {})
     }
 }
 

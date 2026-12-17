@@ -1,8 +1,9 @@
 {% load static %}
 {% load poll_extras %}
     <header id="header">
-        <div class="header-box" style="width: 75%; transition: 200ms" id="header-box">
-            <div class="header-innerbox"  id="header-box">
+        <div class="header-box" style="width: 75%; transition: 200ms">
+            <div class="header-innerbox" id="header-innerbox">
+                <div class="header-bar">
                     <div class="header-logobox p-1 relative" id="header-logo" style="transition: 200ms;">
                         <a class="flex" href="{% url 'home' %}">
                             <div class="logo-case"><img alt="برنج و خشکبار نوبخت" class="main-logo" id="main-logo" src="{% static 'media/logo/favicon-32x32.webp'%}"></div>
@@ -26,7 +27,6 @@
                                         <div class=""> دسته بندی محصولات</div>
                                         <i class="category-arrow relative fa fa-angle-down transition-all duration-300 mt-1.5" style="transition: 200ms; font-size: 10px; color: var(--color6); width: 10px; height: 10px" id="category-arrow"></i>
                                     </div>
-                                    {% include 'include/navigation_components/category_menu_desktop.html' %}
                                 </div>
 
                                 <a href="{% url 'article_grid' %}">
@@ -115,6 +115,8 @@
                         </div>
                     </div>
                 </div>
+                {% include 'include/navigation_components/category_menu_desktop.html' %}
+            </div>
         </div>
     </header>
 

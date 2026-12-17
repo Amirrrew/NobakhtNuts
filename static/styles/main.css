@@ -1715,6 +1715,7 @@ header {
     top: 7px;
     transition: 200ms;
     z-index: 100;
+
 }
 
 .header-box {
@@ -1724,14 +1725,18 @@ header {
 .header-innerbox {
     width: 100%;
     height: 60px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    background-color: var(--header-bg);
+    border: 1px solid var(--color20);
+    transition: 200ms;
+}
+
+.header-innerbox .header-bar {
+    width: 100%;
     justify-content: space-between;
     display: flex;
     align-items: center;
-    padding: 1px;
-    border-radius: 30px;
-    backdrop-filter: blur(5px);
-    background-color: var(--header-bg);
-    border: 1px solid var(--color20);
 }
 /* ------------ side menu -------- */
 .side-menu {
@@ -1810,7 +1815,7 @@ header {
     transition: 200ms;
     transform: translateX(100%);
 }
-n m
+
 .side-category-box::-webkit-scrollbar {
     display: none;
 }
@@ -1836,22 +1841,103 @@ n m
 }
 
 header .category-menu {
-    width: 50vw;
-    height: 500px;
-    border: 1px solid var(--color13);
-    background-color: rgba(255, 255, 255, 0.91);
-    backdrop-filter: blur(30px) !important;
-    -webkit-backdrop-filter: blur(30px) !important;
-    position: absolute;
-    border-radius: 20px;
-    z-index: 99;
+    width: 100%;
+    height: calc(100% - 60px);
     text-wrap: nowrap;
-    top: 45px;
-    box-shadow: 2px 2px 100px rgba(0, 0, 0, 0.1);
-    animation: load5 .2s;
     overflow: hidden;
     padding: 10px;
-    right: -70px;
+    padding-top: 3px;
+    transition: 300ms;
+    display: flex;
+    gap: 10px;
+}
+
+.category-menu .main-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    align-content: start;
+    width: 100%;
+    height: 100%;
+}
+
+.category-menu .sub-categories {
+    width: 70%;
+    background-color: var(--color19);
+    border-radius: 20px;
+    border: 1px solid var(--color20);
+    padding: 20px;
+
+}
+
+.subcat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow: hidden;
+}
+
+.category-menu .main-categories .option {
+    width: 100%;
+    height: auto;
+    display: flex;
+    padding: 5px;
+    border: 1px solid transparent;
+    transition: 200ms;
+    border-radius: 20px;
+    justify-content: space-between;
+    cursor: pointer;
+    align-items: center;
+    /*overflow: hidden;*/
+}
+
+.sub-option {
+    text-align: center;
+    height: 40px;
+    width: 100%;
+    background-color: var(--color19);
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    transition: 200ms;
+    border: 1px solid var(--color20);
+}
+
+@keyframes load-cat {
+    0% {transform: translateX(10px);}
+    100% {transform: none;}
+}
+
+.sub-option:hover {
+    background-color: var(--color12);
+    border: 1px solid var(--color11);
+
+}
+
+.cat-opt-imgbox {
+    width: 77px;
+    height: 77px;
+    border: 2px solid transparent;
+    background-color: var(--color12);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cat-opt-imgbox img {
+    width: 50%;
+}
+
+.category-menu .main-categories .option:hover {
+    border: 1px solid var(--color20);
+    background-color: var(--color19);
+}
+
+.category--closed {
+    transform: scale(90%);
+    opacity: 0;
+    filter: blur(5px);
 }
 
 .category-menu-bar {
@@ -1866,17 +1952,6 @@ header .category-menu {
     overflow: hidden;
     overflow-y: scroll;
     scrollbar-gutter: stable;
-}
-
-.category-menu::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    background-color: var(--header-bg);
-    z-index: -1;
-    top: -1px;
 }
 
 .category-menu-bar::-webkit-scrollbar {
@@ -1906,12 +1981,17 @@ header .category-menu {
     backdrop-filter: blur(20px);
 }
 
-.submenu-panel{
-    display:grid;
-    grid-auto-flow:column;
-    grid-template-rows:repeat(11,auto);
-    column-gap:2rem;
+.category-overlay {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.06);
+    z-index: 99;
+    animation: load9 200ms;
+    backdrop-filter: blur(2px);
+    display: none;
 }
+
 
 @keyframes category_menu {
     0% {
@@ -1996,7 +2076,7 @@ header .category-menu {
     transition: 200ms;
     position: relative;
     padding: 5px;
-    margin-left: 2px;
+    margin-left: 4px;
 }
 
 
