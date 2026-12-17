@@ -1919,10 +1919,11 @@ header .category-menu {
     height: 77px;
     border: 2px solid transparent;
     background-color: var(--color12);
-    border-radius: 20px;
+    border-radius: 17px;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: 200ms;
 }
 
 .cat-opt-imgbox img {
@@ -1934,9 +1935,14 @@ header .category-menu {
     background-color: var(--color19);
 }
 
+.category-menu .main-categories .option:hover .cat-opt-imgbox {
+    border: 2px solid var(--color11);
+}
+
 .category--closed {
-    transform: scale(90%);
+    transform: scale(95%);
     opacity: 0;
+    pointer-events: none;
     filter: blur(5px);
 }
 
