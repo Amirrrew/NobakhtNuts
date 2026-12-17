@@ -6,7 +6,7 @@
         {% for o in orders.orderdetails_set.all %}
 
             <div class="basket-item" style="{% if forloop.first %}border-top: 2px dotted var(--color11); margin-top: 7px{% endif %}">
-                <div class="flex items-center">
+                <div class="flex items-center gap-3">
                     <a href="{{ o.product.get_absolute_url }}" class="flex-shrink-0 items-center w-[130px] h-[100%] rounded-2xl overflow-hidden" >
                         <img loading="lazy" class="w-full h-full object-cover" src="{{ o.product.product_image.first.image.url }}" alt="{{ o.product.title }}">
                     </a>
