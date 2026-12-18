@@ -93,10 +93,8 @@ let HeaderManage = () => {
 }
 
 
-
-
 let category_menu = document.getElementById("category-menu");
-const sideBox = category_menu.querySelector(".sub-categories");
+const sideBox = document.querySelector(".sub-categories");
 const titleBar = document.getElementById("sub-titlebar");
 
 let currentId = null;
@@ -140,8 +138,10 @@ let ShowSubmenu = (id) => {
     hoverT = setTimeout(go, 60);
 };
 
-sideBox.addEventListener("pointerenter", () => clearTimeout(hoverT));
-category_menu.addEventListener("pointerleave", () => clearTimeout(hoverT));
+if (sideBox)
+    sideBox.addEventListener("pointerenter", () => clearTimeout(hoverT));
+if (category_menu)
+    category_menu.addEventListener("pointerleave", () => clearTimeout(hoverT));
 
 
 let overlay = document.getElementById('overlay')
