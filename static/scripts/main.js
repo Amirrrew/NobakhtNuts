@@ -95,19 +95,57 @@ let HeaderManage = () => {
 
 
 
-let panel = document.getElementById("submenu-panel");
+let category_menu = document.getElementById("category-menu");
+const sideBox = category_menu.querySelector(".sub-categories");
+const titleBar = document.getElementById("sub-titlebar");
 
-let ShowSubmenu = (id) =>{
-    document.querySelectorAll('.submenu-panel').forEach(item => {
-        item.style.display = 'none'
-        document.getElementById('sub-titlebar').innerHTML = document.getElementById(`cat-title-${id}`).innerHTML
-    })
-    document.getElementById(`submenu-${id}`).style.display = 'grid'
+let currentId = null;
+let hoverT = null;
+let trail = [];
+
+document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    trail.push([e.clientX, e.clientY, performance.now()]);
+    if (trail.length > 5) trail.shift();
+});
+
+const sign = (p, a, b) => (p[0] - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (p[1] - b[1]);
+const inTriangle = (p, a, b, c) => {
+    const d1 = sign(p, a, b), d2 = sign(p, b, c), d3 = sign(p, c, a);
+    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+};
+
+function headingToSide() {
+    if (trail.length < 2) return false;
+    const last = trail[trail.length - 1];
+    if (performance.now() - last[2] > 100) return false; // موس ایستاده
+    const r = sideBox.getBoundingClientRect();
+    return inTriangle(last, trail[0], [r.right, r.top - 20], [r.right, r.bottom + 20]);
 }
+
+function applySubmenu(id) {
+    if (id === currentId) return;
+    currentId = id;
+    document.querySelectorAll(".submenu-panel").forEach((item) => (item.style.display = "none"));
+    document.getElementById(`submenu-${id}`).style.display = "grid";
+    titleBar.textContent = document.getElementById(`cat-title-${id}`).textContent.trim();
+    document.querySelectorAll(".main-categories .option").forEach((o) =>
+        o.classList.toggle("active", o.dataset.id == id)
+    );
+}
+
+let ShowSubmenu = (id) => {
+    clearTimeout(hoverT);
+    const go = () => (headingToSide() ? (hoverT = setTimeout(go, 120)) : applySubmenu(id));
+    hoverT = setTimeout(go, 60);
+};
+
+sideBox.addEventListener("pointerenter", () => clearTimeout(hoverT));
+category_menu.addEventListener("pointerleave", () => clearTimeout(hoverT));
+
 
 let overlay = document.getElementById('overlay')
 let category_overlay = document.getElementById('cat-overlay')
-let category_menu = document.getElementById('category-menu')
 let CategoryMenu = (action) => {
     if (action === true) {
         category_overlay.style = 'display: block'
