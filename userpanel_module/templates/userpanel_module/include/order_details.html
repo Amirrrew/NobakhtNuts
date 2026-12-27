@@ -84,7 +84,15 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <h2 class="text-xl"> {{ o.count|to_fanum }} <i class="fa fa-close text-xs mx-1"></i> {{ o.final_price|three_digits_currency }}</h2>
+                            <div class="flex gap-1">
+                                <div class="rounded-full py-0.5 px-2" style="background-color: var(--color19); border: 2px solid var(--color20);">
+                                    {{ o.count|default_if_none:''|to_fanum }} عدد
+                                </div>
+                                <div class="rounded-full py-0.5 px-2 flex gap-1" style="align-items: end;background-color: var(--color19); border: 2px solid var(--color20);">
+                                    <p class="font-semibold">{{ o.final_price|default_if_none:''|three_digits_currency_no_extension }}</p>
+                                    <p class="text-xs mb-1">تومان</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
