@@ -29,23 +29,52 @@
     <div class="top-navigator">
         <div class="flex gap-1 {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'product_detail_page' %} w-[100%] {% endif %}">
             {% if not request.resolver_match.url_name == 'home' %}
-                <button onclick="history.back() ,navigator.vibrate(10)" class="top-navigator-btn min-w-[45px] h-w-[45px]">
+                <button onclick="history.back() ,navigator.vibrate(10)" class="top-navigator-btn">
                     <i class="fa fa-arrow-right mt-1.5"></i>
                 </button>
                 {% else %}
-                <button onclick="ScrollTo(0)" class="top-navigator-btn min-w-[45px] h-w-[45px]">
+                <button onclick="document.documentElement.scrollTop = 0" class="top-navigator-btn min-w-[60px] h-w-[60px]">
                     <i class="fa fa-arrow-up mt-1.5"></i>
                 </button>
             {% endif %}
             <div class="top-navigator-pill" onclick="{% if not request.resolver_match.url_name == 'home' %} document.documentElement.scrollTop = 0 {% endif %}" style="{% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'product_detail_page' %} flex: 1; width: 100%; justify-content: center{% endif %}">
                 <div class="{% if not request.resolver_match.url_name == 'home' %} min-w-0 truncate {% endif %}">{% block topbar_title %}{{ page_title|default_if_none:' '|to_fanum }}{% endblock %}</div>
             </div>
+            {% if request.resolver_match.url_name == 'home' %}
+                <button onclick="SideMenu('open', 'cat-sidemenu')" class="top-navigator-btn centerbox items-center min-w-[60px] h-w-[60px]">
+                    <svg id="Category" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <g id="Iconly/Bulk/Category" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
+                            <g id="Category" transform="translate(2.000000, 2.000000)" fill="#674d45" fill-rule="nonzero">
+                                <path d="M14.0755097,2.66453526e-15 L17.4614756,2.66453526e-15 C18.8637443,2.66453526e-15 20,1.1458518 20,2.55996321 L20,5.97452492 C20,7.38863633 18.8637443,8.53448813 17.4614756,8.53448813 L14.0755097,8.53448813 C12.673241,8.53448813 11.5369853,7.38863633 11.5369853,5.97452492 L11.5369853,2.55996321 C11.5369853,1.1458518 12.673241,2.66453526e-15 14.0755097,2.66453526e-15" id="Fill-1" opacity="0.400000006"></path>
+                                <path d="M5.9244903,11.4655119 C7.32675901,11.4655119 8.46301469,12.6113637 8.46301469,14.0254751 L8.46301469,17.4400368 C8.46301469,18.8531901 7.32675901,20 5.9244903,20 L2.53852439,20 C1.13625568,20 8.8817842e-16,18.8531901 8.8817842e-16,17.4400368 L8.8817842e-16,14.0254751 C8.8817842e-16,12.6113637 1.13625568,11.4655119 2.53852439,11.4655119 L5.9244903,11.4655119 Z M17.4614756,11.4655119 C18.8637443,11.4655119 20,12.6113637 20,14.0254751 L20,17.4400368 C20,18.8531901 18.8637443,20 17.4614756,20 L14.0755097,20 C12.673241,20 11.5369853,18.8531901 11.5369853,17.4400368 L11.5369853,14.0254751 C11.5369853,12.6113637 12.673241,11.4655119 14.0755097,11.4655119 L17.4614756,11.4655119 Z M5.9244903,7.99360578e-15 C7.32675901,7.99360578e-15 8.46301469,1.1458518 8.46301469,2.55996321 L8.46301469,5.97452492 C8.46301469,7.38863633 7.32675901,8.53448813 5.9244903,8.53448813 L2.53852439,8.53448813 C1.13625568,8.53448813 8.8817842e-16,7.38863633 8.8817842e-16,5.97452492 L8.8817842e-16,2.55996321 C8.8817842e-16,1.1458518 1.13625568,7.99360578e-15 2.53852439,7.99360578e-15 L5.9244903,7.99360578e-15 Z" id="Combined-Shape"></path>
+                            </g>
+                        </g>
+                    </svg>
+                </button>
+                {% elif request.resolver_match.url_name == 'product_detail_page' %}
+                <div class="top-navigator-btn min-w-[60px] px-4 centerbox items-center">
+                    <a href="{% url 'my_basket_page' %}" class="pl-4 w-[100%] h-[100%] items-center">
+                        <svg id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#674d45"></path>
+                        <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#674d45"></path>
+                        <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#674d45"></path>
+                        <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#674d45"></path>
+                        </svg>
+                    </a>
+                    <button onclick="Search_action(true)" class="cursor-pointer w-[100%] h-[100%] items-center">
+                        <svg id="Search" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M11.5139 2.20227C6.51788 2.20227 2.45288 6.26727 2.45288 11.2643C2.45288 16.2603 6.51788 20.3243 11.5139 20.3243C16.5099 20.3243 20.5749 16.2603 20.5749 11.2643C20.5749 6.26727 16.5099 2.20227 11.5139 2.20227Z" fill="#674d45"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M20.1373 17.9767C19.0833 17.9767 18.2253 18.8327 18.2253 19.8867C18.2253 20.9407 19.0833 21.7977 20.1373 21.7977C21.1903 21.7977 22.0473 20.9407 22.0473 19.8867C22.0473 18.8327 21.1903 17.9767 20.1373 17.9767Z" fill="#674d45"></path>
+                        </svg>
+                    </button>
+                </div>
+            {% endif %}
         </div>
         {% if not request.GET.q %}
             {% if request.resolver_match.url_name == 'all_products_page' or request.resolver_match.url_name == 'products_by_category' or request.resolver_match.url_name == 'products_by_subcategory' %}
                 <div class="flex gap-1">
                     {% if has_filters %}
-                        <a href="{{ request.path }}" class="top-navigator-btn min-w-[45px] min-h-[45px] centerbox items-center">
+                        <a href="{{ request.path }}" class="top-navigator-btn min-w-[60px] min-h-[60px] centerbox items-center">
                             <svg id="Delete" class="mt-[-2px]" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                 <g id="Iconly/Bulk/Delete" stroke="none" stroke-width="1.5" fill="none" fill-rule="evenodd">
                                     <g id="Delete" transform="translate(3.000000, 2.000000)" fill="#674d45" fill-rule="nonzero">
@@ -56,7 +85,7 @@
                             </svg>
                         </a>
                     {% endif %}
-                    <button class="{% if has_filters %}bg-[var(--color11)]{% else %}bg-[var(--color12)]{% endif %} p-2 rounded-xl flex items-start top-navigator-btn" onclick="SideMenu('open' ,'filter-side')">
+                    <button class="{% if has_filters %}bg-[var(--color11)]{% else %}bg-[var(--color12)]{% endif %} p-2 rounded-xl flex items-start top-navigator-btn min-h-[60px]" style="padding: 15px 15px;" onclick="SideMenu('open' ,'filter-side')">
                         <svg id="Filter" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g opacity="0.4">
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7345 16.8484H4.26147C3.70947 16.8484 3.26147 17.2954 3.26147 17.8484C3.26147 18.4014 3.70947 18.8484 4.26147 18.8484H10.7345C11.2865 18.8484 11.7345 18.4014 11.7345 17.8484C11.7345 17.2954 11.2865 16.8484 10.7345 16.8484Z" fill="#674d45"></path>
@@ -65,27 +94,10 @@
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M17.5172 14.6274C15.1992 14.6274 14.2952 15.5304 14.2952 17.8494C14.2952 20.1684 15.1992 21.0714 17.5172 21.0714C19.8362 21.0714 20.7392 20.1684 20.7392 17.8494C20.7392 15.5304 19.8362 14.6274 17.5172 14.6274Z" fill="#674d45"></path>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M6.98347 10.5805C9.30247 10.5805 10.2055 9.67754 10.2055 7.35754C10.2055 5.03954 9.30247 4.13654 6.98347 4.13654C4.66447 4.13654 3.76147 5.03954 3.76147 7.35754C3.76147 9.67754 4.66447 10.5805 6.98347 10.5805Z" fill="#674d45"></path>
                         </svg>
-                        <h1 class="">فیلتر ها</h1>
+                        <p class="text-nowrap" style="text-wrap: nowrap">فیلتر ها</p>
                         {% if has_filters %}<div class="p-1 bg-[var(--color6)] rounded-full mt-1.5 mr-1"></div>{% endif %}
                     </button>
                 </div>
-                {% elif request.resolver_match.url_name == 'product_detail_page' %}
-                    <div class="top-navigator-btn px-4 centerbox items-center" style="min-width: 100px">
-                        <a href="{% url 'my_basket_page' %}" class="pl-4 w-[100%] h-[100%] items-center">
-                            <svg id="Buy" width="24" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M6.39507 6.30158L6.09507 3.24158H2.19507V4.74158H4.73507L6.01507 17.4416H20.8351L22.3051 6.30158H6.39507Z" fill="#674d45"></path>
-                                <path d="M13.8245 11.7118H17.9945V10.2118H13.8245V11.7118Z" fill="#674d45"></path>
-                                <path d="M6.57983 20.5527C6.57983 19.8497 7.15083 19.2787 7.85383 19.2787C8.55583 19.2787 9.12683 19.8497 9.12683 20.5527C9.12683 21.2557 8.55583 21.8277 7.85383 21.8277C7.15083 21.8277 6.57983 21.2557 6.57983 20.5527Z" fill="#674d45"></path>
-                                <path d="M17.447 20.5527C17.447 19.8497 18.018 19.2787 18.721 19.2787C19.424 19.2787 19.995 19.8497 19.995 20.5527C19.995 21.2557 19.424 21.8277 18.721 21.8277C18.018 21.8277 17.447 21.2557 17.447 20.5527Z" fill="#674d45"></path>
-                            </svg>
-                        </a>
-                        <button onclick="Search_action(true)" class="cursor-pointer w-[100%] h-[100%] items-center">
-                            <svg id="Search" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path opacity="0.4" fill-rule="evenodd" clip-rule="evenodd" d="M11.5139 2.20227C6.51788 2.20227 2.45288 6.26727 2.45288 11.2643C2.45288 16.2603 6.51788 20.3243 11.5139 20.3243C16.5099 20.3243 20.5749 16.2603 20.5749 11.2643C20.5749 6.26727 16.5099 2.20227 11.5139 2.20227Z" fill="#674d45"></path>
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M20.1373 17.9767C19.0833 17.9767 18.2253 18.8327 18.2253 19.8867C18.2253 20.9407 19.0833 21.7977 20.1373 21.7977C21.1903 21.7977 22.0473 20.9407 22.0473 19.8867C22.0473 18.8327 21.1903 17.9767 20.1373 17.9767Z" fill="#674d45"></path>
-                            </svg>
-                        </button>
-                    </div>
             {% endif %}
         {% endif %}
     </div>
